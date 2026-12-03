@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wellbeing and AI use: a story in six steps</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8fb;--sf:#fff;--tx:#14213d;--mu:#5b6678;--ln:#dde3ec;--a:#2f5bea;--b:#12a38a;--c:#e0457b;--d:#f0a020;--box-sizing:border-box;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1424;--sf:#172038;--tx:#e8edf7;--mu:#93a0b8;--ln:#27324d;--a:#7c9bff;--b:#3fd0b4;--c:#ff7aa5;--d:#ffc056;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-padding-top:60px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;line-height:1.15;margin:0 0 .5rem}
+h1{font-size:clamp(2rem,5vw,3.2rem)}h2{font-size:1.7rem}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--ln);display:flex;gap:.25rem;overflow-x:auto;padding:.5rem 1rem}
+nav a{white-space:nowrap;color:var(--mu);text-decoration:none;padding:.3rem .7rem;border-radius:99px;font-size:.88rem}
+nav a:hover,nav a.on{background:var(--a);color:#fff}
+main{max-width:980px;margin:0 auto;padding:0 1rem 4rem}
+header{padding:3rem 0 1rem}header p{max-width:62ch;color:var(--mu);font-size:1.1rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.75rem;margin:1.5rem 0}
+.tile{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:.9rem 1rem;border-left:4px solid var(--a)}
+.tile b{display:block;font:700 1.9rem "Source Serif 4",Georgia,serif}.tile span{font-size:.85rem;color:var(--mu)}
+section{padding:2.5rem 0 .5rem;border-top:1px solid var(--ln);margin-top:1.5rem}
+.lead{max-width:66ch;color:var(--mu)}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:1rem;margin:1rem 0}
+.ctl{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.8rem;align-items:center;font-size:.85rem;color:var(--mu)}
+.chip{border:1px solid var(--ln);background:var(--bg);color:var(--tx);border-radius:99px;padding:.25rem .75rem;cursor:pointer;font:inherit;font-size:.85rem}
+.chip[aria-pressed=true]{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.chip:focus-visible,nav a:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.take{border-left:4px solid var(--b);padding:.2rem 1rem;margin:1rem 0;background:var(--sf);border-radius:0 8px 8px 0}
+.note{font-size:.8rem;color:var(--mu)}
+.row{display:grid;grid-template-columns:150px 1fr 56px;gap:.6rem;align-items:center;margin:.35rem 0;font-size:.9rem}
+.trk{background:var(--bg);height:22px;border-radius:5px;position:relative}
+.bar{height:100%;border-radius:5px;transition:width .5s}
+.gb{display:flex;align-items:flex-end;gap:1.2rem;height:230px;padding-top:10px;border-bottom:1px solid var(--ln)}
+.g{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.gi{display:flex;align-items:flex-end;gap:3px;height:calc(100% - 22px);width:100%;justify-content:center}
+.gi i{display:block;width:26%;border-radius:4px 4px 0 0;transition:height .5s}
+.gl{font-size:.8rem;color:var(--mu);margin-top:4px}
+.dum .trk{height:26px}.dot{position:absolute;top:5px;width:16px;height:16px;border-radius:50%;margin-left:-8px}
+.ln{position:absolute;top:12px;height:3px}
+.leg{display:flex;gap:1rem;font-size:.8rem;color:var(--mu);flex-wrap:wrap;margin:.5rem 0}.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+table.h{border-collapse:collapse;width:100%;font-size:.88rem}table.h td,table.h th{padding:.4rem;text-align:center;border:2px solid var(--sf)}
+table.h th{font-weight:600;color:var(--mu);font-size:.8rem}table.h td:first-child,table.h th:first-child{text-align:left}
+td.cl{cursor:default}
+#tip{position:fixed;pointer-events:none;background:#0b1224;color:#fff;padding:.45rem .65rem;border-radius:6px;font-size:.8rem;max-width:240px;z-index:20;display:none;box-shadow:0 4px 14px #0004}
+svg text{fill:var(--mu);font-size:11px}
+@media(max-width:560px){.row{grid-template-columns:100px 1fr 46px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<nav id="nav"><a href="#s1">1 The people</a><a href="#s2">2 The dip</a><a href="#s3">3 Intentionality</a><a href="#s4">4 Age</a><a href="#s5">5 Skills</a><a href="#s6">6 Time vs. how</a><a href="#s7">Caveats</a></nav>
+<main>
+<header><h1>Is AI good for the people who use it?</h1>
+<p>An Anthropic study of about 2,000 Claude users (March 2026), with 624 followed up six months later, linked four wellbeing measures to how people use AI. Scroll through six steps. Hover or tap any mark for detail; use the chips to change the view.</p>
+<div class="tiles" id="tiles"></div></header>
+
+<section id="s1"><h2>Step 1: Most users are doing fine</h2>
+<p class="lead">Life satisfaction looks a lot like the general public’s, and most people lean positive on AI. Relationships are the lowest-scoring area.</p>
+<div class="card"><div class="ctl">Compare with:<span id="c1"></span></div><div class="gb" id="g1"></div><div class="leg" id="l1"></div>
+<p class="note">Share of respondents per life-satisfaction band. Study used a 1–5 question; World Values Survey wave 7 uses 1–10, grouped into two-point bins, so compare shapes only.</p></div>
+<div class="card"><b>Share leaning positive (3.5+ of 5), March</b><div id="b1"></div></div>
+<div class="take">Eighty percent of interviews were rated net positive about AI, 15% neutral, 6% negative. Older people were more positive (89% of 55+ vs. 75% of 18–24).</div></section>
+
+<section id="s2"><h2>Step 2: Feeling capable dipped, mostly for young adults</h2>
+<p class="lead">Among the 600 follow-up participants who gave their age, capabilities fell from March to September. Changes in Claude use did not explain the drop, and there was no non-Claude comparison group.</p>
+<div class="card"><div class="ctl">Show:<span id="c2"></span></div><div class="dum" id="b2"></div>
+<div class="leg"><span><i style="background:var(--a)"></i>March</span><span><i style="background:var(--c)"></i>September</span></div>
+<p class="note">Values for age groups are read from the published chart (approximate). Overall: 4.21 → 4.12 (n=624). Scale shown: 3.7–4.4.</p></div>
+<div class="take">The biggest slip was on “I’m building new skills and knowledge” (−0.12), hinting at slower perceived growth rather than lost ability. September starts school or work for many young adults.</div></section>
+
+<section id="s3"><h2>Step 3: How people use AI tracks wellbeing</h2>
+<p class="lead">People who use AI more deliberately score higher on all four measures. Some of that may be a general tendency to rate everything favorably, so test it.</p>
+<div class="card"><div class="ctl">View:<span id="c3"></span></div><div id="b3"></div><p class="note" id="n3"></p></div>
+<div class="take">Self-knowledge and relationships hold up under both response-style checks. Capabilities and life satisfaction weaken, so treat intentionality as a modest indicator.</div></section>
+
+<section id="s4"><h2>Step 4: Older users score higher</h2>
+<p class="lead">Wellbeing and intentionality rise with age. Intentionality’s link to age (r = 0.26) holds when wellbeing is held fixed (r = 0.20).</p>
+<div class="card"><div class="ctl">Measures:<span id="c4"></span></div><div id="l4"></div><div class="leg" id="g4"></div>
+<p class="note">Endpoints (18–24 and 65+) are from the report; middle brackets are read from the chart (approximate). Scale 1–5, axis starts at 3.4.</p></div></section>
+
+<section id="s5"><h2>Step 5: What people say AI did to their skills</h2>
+<p class="lead">In interviews, most people described skills gained or improved. Those who reported a worsened skill looked different: less intentional use, weaker relationships, and younger.</p>
+<div class="card"><div class="ctl">Interview topic:<span id="c5"></span></div><div id="b5"></div><p class="note" id="n5"></p></div>
+<div class="tiles" id="t5"></div>
+<div class="take">Feeling augmented tracked slightly higher wellbeing (β 0.09 to 0.17). Feeling resigned tracked lower (β −0.10 to −0.15). Direction of cause is unknown.</div></section>
+
+<section id="s6"><h2>Step 6: How much matters less than how</h2>
+<p class="lead">Time on Claude.ai showed almost no link to any score. Among Claude Code users, more use went with higher life satisfaction and capabilities. Cells show standardized β.</p>
+<div class="card"><div class="ctl">Platform:<span id="c6"></span></div><div id="b6"></div>
+<p class="note">Darker = stronger. Blue positive, pink negative. Only a small share (33%) used Claude Code, and the study undersamples heavy Claude Code users.</p></div>
+<div class="take">People who felt more capable used Claude more for work (β 0.17) and automated more tasks (β 0.08). Among men, more emotional-support use went with slightly lower capabilities (β −0.11).</div></section>
+
+<section id="s7"><h2>What this can’t tell us</h2>
+<div class="card"><ul><li><b>Correlation only.</b> AI use might shape wellbeing, wellbeing might shape AI use, or something else drives both.</li>
+<li><b>Self-written measures.</b> Cronbach’s α was 0.60–0.69 and some items were near ceiling.</li>
+<li><b>Selection.</b> Paid volunteers on Claude.ai, skewing to heavier users; 28% completed the follow-up; no non-Claude comparison group.</li>
+<li><b>Timing.</b> Six months is short, and usage-pattern data came from May chats.</li></ul>
+<p class="note">Source: “Wellbeing and AI use: a study of 2,000 Claude users,” Anthropic, December 2, 2026.</p></div></section>
+</main><div id="tip"></div>
+<script>
+const $=id=>document.getElementById(id),tip=$('tip');
+const col={a:'var(--a)',b:'var(--b)',c:'var(--c)',d:'var(--d)'};
+function T(t){return ' data-t="'+t.replace(/"/g,'&quot;')+'" tabindex="0"'}
+document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-t]');if(!t){tip.style.display='none';return}
+tip.innerHTML=t.dataset.t;tip.style.display='block';tip.style.left=Math.min(e.clientX+14,innerWidth-250)+'px';tip.style.top=(e.clientY+14)+'px'});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t&&matchMedia('(hover:none)').matches){tip.innerHTML=t.dataset.t;tip.style.display='block';const r=t.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(r.left,innerWidth-250))+'px';tip.style.top=(r.bottom+8)+'px'}else if(!t)tip.style.display='none'});
+document.addEventListener('focusin',e=>{const t=e.target.closest('[data-t]');if(t){tip.innerHTML=t.dataset.t;tip.style.display='block';const r=t.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(r.left,innerWidth-250))+'px';tip.style.top=(r.bottom+6)+'px'}});
+document.addEventListener('focusout',()=>tip.style.display='none');
+function chips(id,items,multi,cb,init){const el=$(id);let on=new Set(init);
+const draw=()=>{el.innerHTML=items.map(([k,l])=>'<button class="chip" data-k="'+k+'" aria-pressed="'+on.has(k)+'">'+l+'</button>').join(' ')};
+el.onclick=e=>{const k=e.target.dataset.k;if(!k)return;if(multi){on.has(k)?on.size>1&&on.delete(k):on.add(k)}else on=new Set([k]);draw();cb([...on])};draw();cb([...on])}
+function tile(v,l,c){return '<div class="tile" style="border-color:var(--'+(c||'a')+')"><b>'+v+'</b><span>'+l+'</span></div>'}
+$('tiles').innerHTML=tile('2,192','March participants')+tile('624','completed 6-month follow-up','b')+tile('70%','say life is going well','b')+tile('80%','net positive about AI','a')+tile('−0.27','capabilities drop, ages 18–24','c')+tile('r = 0.36','intentionality vs. self-knowledge','d');
+function hbars(id,rows,max,fmt,color){$(id).innerHTML=rows.map(r=>'<div class="row"><span>'+r[0]+'</span><div class="trk"><div class="bar"'+T(r[3]||(r[0]+': '+fmt(r[1])))+' style="width:'+Math.max(0,r[1])/max*100+'%;background:'+(r[2]||color)+'"></div></div><b>'+fmt(r[1])+'</b></div>').join('')}
+// Step1
+const LS={Our:[1.6,4.3,24.3,43.9,25.9],US:[2.6,7.0,18.0,45.1,27.3],World:[4.3,7.5,21.9,36.1,30.2]},bins=['1–2 (low)','3–4','5–6','7–8','9–10 (high)'],sc={Our:'a',US:'c',World:'b'},sn={Our:'This study',US:'US (WVS)',World:'World (WVS)'};
+chips('c1',[['US','US'],['World','World']],true,s=>{const k=['Our',...s];
+$('g1').innerHTML=bins.map((b,i)=>'<div class="g"><div class="gi">'+k.map(x=>'<i'+T(sn[x]+', score '+b+': '+LS[x][i]+'%')+' style="height:'+LS[x][i]*2+'%;background:'+col[sc[x]]+'"></i>').join('')+'</div><div class="gl">'+b+'</div></div>').join('');
+$('l1').innerHTML=k.map(x=>'<span><i style="background:'+col[sc[x]]+'"></i>'+sn[x]+'</span>').join('')},['US']);
+hbars('b1',[['Capabilities',92,'var(--a)'],['Self-knowledge',85,'var(--a)'],['AI intentionality',73,'var(--a)'],['Life satisfaction',70,'var(--b)'],['Relationships',60,'var(--c)']],100,v=>v+'%');
+// Step2
+const AG=[['Overall',4.21,4.12],['18–24',4.14,3.87],['25–34',4.19,4.10],['35–44',4.28,4.22],['45–54',4.25,4.23],['55+',4.14,4.19]];
+chips('c2',[['all','All groups'],['young','Biggest change']],false,s=>{let d=AG;if(s[0]=='young')d=[AG[0],AG[1]];
+$('b2').innerHTML=d.map(r=>{const p=v=>(v-3.7)/.7*100,lo=Math.min(p(r[1]),p(r[2])),df=(r[2]-r[1]).toFixed(2);
+return '<div class="row"><span>'+r[0]+'</span><div class="trk"><div class="ln" style="left:'+lo+'%;width:'+Math.abs(p(r[1])-p(r[2]))+'%;background:var(--ln)"></div><i class="dot"'+T(r[0]+' March: '+r[1])+' style="left:'+p(r[1])+'%;background:var(--a)"></i><i class="dot"'+T(r[0]+' September: '+r[2]+' (change '+df+')')+' style="left:'+p(r[2])+'%;background:var(--c)"></i></div><b>'+(df>0?'+':'')+df+'</b></div>'}).join('')},['all']);
+// Step3
+const V3={raw:{d:[['Self-knowledge',.36],['Relationships',.29],['Capabilities',.21],['Life satisfaction',.17]],n:'Pearson r with intentional use of AI (n = 2,012).'},par:{d:[['Self-knowledge',.33],['Relationships',.25],['Capabilities',.19],['Life satisfaction',.15]],n:'Partial r after accounting for age and gender.'},fix:{d:[['Self-knowledge',.25],['Relationships',.10],['Capabilities',.04],['Life satisfaction',-.02]],n:'Standardized β with the other three wellbeing scores held fixed, a check for “rates everything highly.” Capabilities (p = .097) and life satisfaction (p = .249) are no longer clearly different from zero.'}};
+chips('c3',[['raw','Raw correlation'],['par','Age and gender fixed'],['fix','Other scores fixed']],false,s=>{const v=V3[s[0]];hbars('b3',v.d.map(r=>[r[0],r[1],r[1]<0.05?'var(--d)':'var(--a)',r[0]+': '+r[1]]),.4,x=>x.toFixed(2));$('n3').textContent=v.n});
+// Step4
+const AGE=['18–24','25–34','35–44','45–54','55–64','65+'],M4={'Intentionality':[[3.54,3.77,3.88,3.98,4.2,4.5],'a'],'Life satisfaction':[[3.77,3.88,3.89,3.95,4.1,4.26],'b'],'Self-knowledge':[[3.96,4.08,4.14,4.25,4.23,4.32],'c'],'Relationships':[[3.52,3.62,3.67,3.77,4.05,4.29],'d'],'Capabilities':[[4.11,4.2,4.27,4.28,4.32,4.13],'a']};
+chips('c4',Object.keys(M4).map(k=>[k,k]),true,s=>{const W=900,H=300,x=i=>60+i*(W-90)/5,y=v=>H-30-(v-3.4)/1.2*(H-50);let o='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Scores by age">';
+[3.5,4,4.5].forEach(t=>o+='<line x1="55" x2="'+(W-20)+'" y1="'+y(t)+'" y2="'+y(t)+'" stroke="var(--ln)"/><text x="8" y="'+(y(t)+4)+'">'+t.toFixed(1)+'</text>');
+AGE.forEach((a,i)=>o+='<text x="'+x(i)+'" y="'+(H-8)+'" text-anchor="middle">'+a+'</text>');
+s.forEach(k=>{const [d,c]=M4[k],cc=k=='Capabilities'?'var(--tx)':col[c];o+='<polyline fill="none" stroke="'+cc+'" stroke-width="2.5" points="'+d.map((v,i)=>x(i)+','+y(v)).join(' ')+'"/>'+d.map((v,i)=>'<circle'+T(k+', '+AGE[i]+': '+v)+' cx="'+x(i)+'" cy="'+y(v)+'" r="6" fill="'+cc+'"/>').join('')});
+$('l4').innerHTML=o+'</svg>';$('g4').innerHTML=s.map(k=>'<span><i style="background:'+(k=='Capabilities'?'var(--tx)':col[M4[k][1]])+'"></i>'+k+'</span>').join('')},['Intentionality','Relationships']);
+// Step5
+const S5={skill:{d:[['Learned, now mine',17],['Faster, skills same',16],['Opened new domains',16],['Weaker or dependent',13,'var(--c)'],['Confidence to try',12],['Changed how I think',10],['No real change',9,'var(--ln)'],['Directing, not doing',6]],n:'“Has using AI changed what you feel capable of?” (n = 535, % of people).'},rel:{d:[['No change',48,'var(--ln)'],['More capable, seen differently',13],['Process feelings',10],['Prepare before talking',8],['Ask AI, not people',7],['Bonding topic',6],['Friction or distance',5,'var(--c)'],['Replacing connection',4,'var(--c)']],n:'“Has using AI changed anything about your relationships?” (n = 578, % of people).'}};
+chips('c5',[['skill','Skills'],['rel','Relationships']],false,s=>{const v=S5[s[0]];hbars('b5',v.d.map(r=>[r[0],r[1],r[2]||'var(--a)']),50,x=>x+'%');$('n5').textContent=v.n});
+$('t5').innerHTML=tile('61%','mentioned an improved skill','b')+tile('44%','mentioned a new skill (69% of those depend on AI)','a')+tile('29%','handed a skill to AI','d')+tile('15%','mentioned a worsened skill','c')+tile('25% vs 7%','worsened skill: ages 18–24 vs. 45+','c');
+// Step6
+const H6={ai:[['Claude.ai active minutes',-.02,.04,.03,.01],['Claude.ai active days',-.03,.05,.02,.03],['Claude.ai conversations',-.04,.04,.01,0],['Tenure',-.02,.01,-.03,0]],code:[['Claude Code active minutes',.12,.13,.03,.10],['Claude Code active days',.11,.11,.01,.09],['Claude Code sessions',.07,.09,-.01,.08]]};
+chips('c6',[['ai','Claude.ai'],['code','Claude Code users']],false,s=>{const hd=['Life satisfaction','Capabilities','Self-knowledge','Relationships'];
+$('b6').innerHTML='<table class="h"><tr><th></th>'+hd.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+H6[s[0]].map(r=>'<tr><td>'+r[0]+'</td>'+r.slice(1).map((v,i)=>'<td class="cl"'+T(r[0]+' → '+hd[i]+': β = '+v)+' style="background:color-mix(in srgb,'+(v<0?'var(--c)':'var(--a)')+' '+Math.min(100,Math.abs(v)/.14*100)+'%,var(--bg));color:var(--tx)">'+(v>0?'+':'')+v.toFixed(2)+'</td>').join('')+'</tr>').join('')+'</table>'},['ai']);
+// Nav highlight
+const links=[...document.querySelectorAll('nav a')];new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash=='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'}).observe&&document.querySelectorAll('section').forEach(s=>{});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash=='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});document.querySelectorAll('section').forEach(s=>io.observe(s));
+</script></body></html>

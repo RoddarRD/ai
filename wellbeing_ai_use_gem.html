@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wellbeing &amp; AI Use: A Study of 2,000 Claude Users — Interactive Research Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#F4F2EC',
+            card: '#FAF9F5',
+            borderWarm: '#E2DFD7',
+            ink: '#191918',
+            slateMuted: '#5C5A55',
+            terracotta: '#D96B43',
+            steel: '#3B82F6',
+            navyDeep: '#1E3A8A',
+            crimson: '#B91C1C',
+            ochre: '#D97706',
+            emeraldDeep: '#15803D',
+          },
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F4F2EC;
+      color: #191918;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .editorial-card {
+      background-color: #FAF9F5;
+      border: 1px solid #E2DFD7;
+      border-radius: 14px;
+      box-shadow: 0 1px 3px rgba(25, 25, 24, 0.03), 0 4px 14px rgba(25, 25, 24, 0.02);
+    }
+    .chart-tooltip {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      background: rgba(25, 25, 24, 0.96);
+      color: #FAF9F5;
+      border: 1px solid #3F3D38;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.25);
+      max-width: 300px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.14s ease, transform 0.14s ease;
+    }
+    .chart-tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .pill-active {
+      background-color: #191918;
+      color: #FAF9F5;
+      border-color: #191918;
+    }
+    .pill-inactive {
+      background-color: #FAF9F5;
+      color: #5C5A55;
+      border-color: #E2DFD7;
+    }
+    .pill-inactive:hover {
+      border-color: #191918;
+      color: #191918;
+    }
+    /* Custom scrollbar for horizontal tables/filters on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    svg text {
+      user-select: none;
+    }
+    .interactive-hover {
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .interactive-hover:hover {
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-terracotta/20 selection:text-ink">
+
+  <!-- Dynamic Cursor Tooltip -->
+  <div id="global-tooltip" class="chart-tooltip"></div>
+
+  <!-- Top Editorial Masthead -->
+  <header class="border-b border-borderWarm bg-card/80 backdrop-blur-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <div class="flex flex-wrap items-center gap-2.5 text-xs font-semibold uppercase tracking-widest text-terracotta mb-3">
+        <span>Anthropic Societal Impacts Research</span>
+        <span class="text-borderWarm">•</span>
+        <span class="text-slateMuted">Published December 2, 2026</span>
+        <span class="text-borderWarm">•</span>
+        <span class="text-slateMuted">Observational &amp; Longitudinal Study</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-8">
+          <h1 class="font-serif text-3xl sm:text-5xl font-medium tracking-tight text-ink leading-[1.12] mb-4">
+            Wellbeing &amp; AI Use: A Study of 2,000 Claude Users
+          </h1>
+          <p class="text-base sm:text-lg text-slateMuted leading-relaxed max-w-3xl">
+            How you approach AI says far more about your wellbeing than how much you use it. Using <strong class="font-semibold text-ink">Anthropic Interviewer</strong>, structured self-determination theory surveys, and privacy-protective usage metrics across March and September 2026, researchers examined how deliberate use, skill shifts, and age relate to human flourishing.
+          </p>
+        </div>
+
+        <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col justify-between gap-3 bg-parchment/90 border border-borderWarm rounded-xl p-4">
+          <div class="text-xs font-medium text-slateMuted">
+            <span class="uppercase tracking-wider font-semibold text-ink block mb-1">Core Thesis</span>
+            Time spent on Claude.ai shows near-zero link to wellbeing—while <span class="text-terracotta font-semibold">intentionality</span> and <span class="text-navyDeep font-semibold">cognitive augmentation</span> track significantly higher scores.
+          </div>
+          <div class="flex items-center gap-2 pt-2 border-t border-borderWarm/80 text-xs text-slateMuted">
+            <span class="inline-block w-2 h-2 rounded-full bg-terracotta"></span>
+            <span>Interactive Dashboard • Hover charts &amp; filter cohorts below</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Summary KPI Tiles -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8" id="kpi-grid">
+        <!-- KPI 1 -->
+        <div class="editorial-card p-5 relative overflow-hidden">
+          <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slateMuted mb-2">
+            <span>March &amp; Sept Sample</span>
+            <span class="px-2 py-0.5 rounded-full bg-steel/10 text-steel tabular-nums">n = 2,192</span>
+          </div>
+          <div class="font-serif text-3xl sm:text-4xl font-semibold text-ink tabular-nums" id="kpi-sample-val">2,192</div>
+          <p class="text-xs text-slateMuted mt-1.5 leading-relaxed" id="kpi-sample-sub">
+            <strong class="text-ink tabular-nums">624</strong> completed 6-month follow-up in Sept; <strong class="text-ink tabular-nums">2,012</strong> reported age brackets.
+          </p>
+        </div>
+
+        <!-- KPI 2 -->
+        <div class="editorial-card p-5 relative overflow-hidden">
+          <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slateMuted mb-2">
+            <span>Net Positive Sentiment</span>
+            <span class="px-2 py-0.5 rounded-full bg-terracotta/10 text-terracotta tabular-nums">1–7 Scale</span>
+          </div>
+          <div class="font-serif text-3xl sm:text-4xl font-semibold text-terracotta tabular-nums" id="kpi-sentiment-val">80%</div>
+          <p class="text-xs text-slateMuted mt-1.5 leading-relaxed" id="kpi-sentiment-sub">
+            Rated positive about AI overall (<strong class="text-ink">15%</strong> neutral, <strong class="text-ink">6%</strong> negative). Rises from <strong class="text-ink">75%</strong> (18–24) to <strong class="text-ink">89%</strong> (55+).
+          </p>
+        </div>
+
+        <!-- KPI 3 -->
+        <div class="editorial-card p-5 relative overflow-hidden">
+          <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slateMuted mb-2">
+            <span>Intentional AI Users</span>
+            <span class="px-2 py-0.5 rounded-full bg-navyDeep/10 text-navyDeep tabular-nums">3.5+ / 5.0</span>
+          </div>
+          <div class="font-serif text-3xl sm:text-4xl font-semibold text-navyDeep tabular-nums" id="kpi-intent-val">73%</div>
+          <p class="text-xs text-slateMuted mt-1.5 leading-relaxed" id="kpi-intent-sub">
+            <strong class="text-ink">86%</strong> cite deliberate choice, <strong class="text-ink">76%</strong> feel in control, <strong class="text-ink">69%</strong> can go a day without AI; <strong class="text-ink">38%</strong> reach out of habit.
+          </p>
+        </div>
+
+        <!-- KPI 4 -->
+        <div class="editorial-card p-5 relative overflow-hidden">
+          <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slateMuted mb-2">
+            <span>6-Month Capabilities</span>
+            <span class="px-2 py-0.5 rounded-full bg-crimson/10 text-crimson tabular-nums">p &lt; .001</span>
+          </div>
+          <div class="font-serif text-3xl sm:text-4xl font-semibold text-crimson tabular-nums" id="kpi-cap-val">-0.09*</div>
+          <p class="text-xs text-slateMuted mt-1.5 leading-relaxed" id="kpi-cap-sub">
+            Overall drop (<strong class="text-ink tabular-nums">4.21 → 4.12</strong>, d = -0.16), steepest among <strong class="text-crimson">18–24s (-0.27)</strong>. Other scores stable.
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Global Interactive Control Bar -->
+  <nav class="sticky top-0 z-40 bg-parchment/95 backdrop-blur-md border-b border-borderWarm shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 space-y-2.5">
+      <!-- Row 1: Story Chapter Quick-Jump Pills & Active Cohort Badge -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-slateMuted mr-1 shrink-0">Chapters:</span>
+          <a href="#chapter-1" class="px-2.5 py-1 rounded-full text-xs font-medium bg-card border border-borderWarm text-ink hover:border-terracotta transition shrink-0">1. Population Baseline</a>
+          <a href="#chapter-2" class="px-2.5 py-1 rounded-full text-xs font-medium bg-card border border-borderWarm text-ink hover:border-terracotta transition shrink-0">2. The Intentionality Link</a>
+          <a href="#chapter-3" class="px-2.5 py-1 rounded-full text-xs font-medium bg-card border border-borderWarm text-ink hover:border-terracotta transition shrink-0">3. Age &amp; 6-Month Shift</a>
+          <a href="#chapter-4" class="px-2.5 py-1 rounded-full text-xs font-medium bg-card border border-borderWarm text-ink hover:border-terracotta transition shrink-0">4. Skill Transformation</a>
+          <a href="#chapter-5" class="px-2.5 py-1 rounded-full text-xs font-medium bg-card border border-borderWarm text-ink hover:border-terracotta transition shrink-0">5. Usage vs. Approach</a>
+        </div>
+
+        <button id="reset-filters-btn" class="hidden text-xs font-medium text-terracotta hover:underline shrink-0">
+          Reset Filters
+        </button>
+      </div>
+
+      <!-- Row 2: Age Bracket Filter & Wellbeing Dimension Filter -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 pt-2 border-t border-borderWarm/70">
+        <!-- Age Filter -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-slateMuted mr-1 shrink-0">Age Cohort:</span>
+          <div id="age-filter-group" class="flex items-center gap-1 shrink-0">
+            <button data-age="all" class="age-pill pill-active px-2.5 py-1 rounded-lg text-xs font-medium border transition tabular-nums">All Ages (n=2,012)</button>
+            <button data-age="18-24" class="age-pill pill-inactive px-2.5 py-1 rounded-lg text-xs font-medium border transition tabular-nums">18–24 (n=478)</button>
+            <button data-age="25-34" class="age-pill pill-inactive px-2.5 py-1 rounded-lg text-xs font-medium border transition tabular-nums">25–34 (n=597)</button>
+            <button data-age="35-44" class="age-pill pill-inactive px-2.5 py-1 rounded-lg text-xs font-medium border transition tabular-nums">35–44 (n=507)</button>
+            <button data-age="45-54" class="age-pill pill-inactive px-2.5 py-1 rounded-lg text-xs font-medium border transition tabular-nums">45–54 (n=289)</button>
+            <button data-age="55-64" class="age-pill pill-inactive px-2.5 py-1 rounded-lg text-xs font-medium border transition tabular-nums">55–64 (n=98)</button>
+            <button data-age="65+" class="age-pill pill-inactive px-2.5 py-1 rounded-lg text-xs font-medium border transition tabular-nums">65+ (n=43)</button>
+          </div>
+        </div>
+
+        <!-- Dimension Filter -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-slateMuted mr-1 shrink-0">Dimension:</span>
+          <div id="dim-filter-group" class="flex items-center gap-1 shrink-0">
+            <button data-dim="all" class="dim-pill pill-active px-2.5 py-1 rounded-lg text-xs font-medium border transition">All Dimensions</button>
+            <button data-dim="capabilities" class="dim-pill pill-inactive px-2.5 py-1 rounded-lg text-xs font-medium border transition">Capabilities</button>
+            <button data-dim="selfKnowledge" class="dim-pill pill-inactive px-2.5 py-1 rounded-lg text-xs font-medium border transition">Self-Knowledge</button>
+            <button data-dim="relationships" class="dim-pill pill-inactive px-2.5 py-1 rounded-lg text-xs font-medium border transition">Relationships</button>
+            <button data-dim="lifeSatisfaction" class="dim-pill pill-inactive px-2.5 py-1 rounded-lg text-xs font-medium border transition">Life Satisfaction</button>
+            <button data-dim="intentionality" class="dim-pill pill-inactive px-2.5 py-1 rounded-lg text-xs font-medium border transition">Intentionality</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Active Cohort Callout Banner (Updates when Age or Dimension filter is active) -->
+  <div id="active-cohort-banner" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+    <div class="bg-card border-l-4 border-terracotta rounded-r-xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-terracotta" id="cohort-banner-tag">Active Filter Spotlight</div>
+        <div class="text-sm text-ink font-medium mt-0.5" id="cohort-banner-text"></div>
+      </div>
+      <div class="flex flex-wrap gap-3 text-xs tabular-nums" id="cohort-banner-stats"></div>
+    </div>
+  </div>
+
+  <!-- Main Storytelling Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
+
+    <!-- ===================================================================== -->
+    <!-- CHAPTER 1: POPULATION BASELINE                                        -->
+    <!-- ===================================================================== -->
+    <section id="chapter-1" class="scroll-mt-32 space-y-6">
+      <div class="border-b border-borderWarm pb-4">
+        <div class="text-xs font-semibold uppercase tracking-widest text-terracotta mb-1">Chapter 01 • Population Baseline</div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink">How Are Claude Users Doing Compared to the General Public?</h2>
+        <p class="text-sm sm:text-base text-slateMuted mt-2 max-w-4xl leading-relaxed">
+          In March 2026, <strong class="text-ink">70%</strong> of Claude respondents reported that life was going well or very well—closely mirroring distributions in the US and global World Values Survey (WVS Wave 7). Across psychological needs based on self-determination theory, users rated their <strong class="text-ink">capabilities (92% positive)</strong> and <strong class="text-ink">self-knowledge (85%)</strong> substantially higher than their <strong class="text-ink">relationships (60%)</strong>.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Figure 2: Life Satisfaction Grouped Bar Chart -->
+        <div class="lg:col-span-6 editorial-card p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
+              <div>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-slateMuted">Figure 2 • External Benchmark</span>
+                <h3 class="font-serif text-xl font-medium text-ink">Life Satisfaction: Claude Sample vs. US &amp; World</h3>
+              </div>
+              <!-- Toggleable Series Checkboxes -->
+              <div class="flex flex-wrap items-center gap-3 text-xs" id="fig2-series-toggles">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                  <input type="checkbox" checked data-series="study" class="accent-steel rounded" />
+                  <span class="w-2.5 h-2.5 rounded-sm bg-steel inline-block"></span>
+                  <span class="font-medium text-ink">Claude Study (2,192)</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                  <input type="checkbox" checked data-series="us" class="accent-[#D9468F] rounded" />
+                  <span class="w-2.5 h-2.5 rounded-sm bg-[#D9468F] inline-block"></span>
+                  <span class="font-medium text-ink">US WVS (2,596)</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                  <input type="checkbox" checked data-series="world" class="accent-emeraldDeep rounded" />
+                  <span class="w-2.5 h-2.5 rounded-sm bg-emeraldDeep inline-block"></span>
+                  <span class="font-medium text-ink">World WVS (96,700)</span>
+                </label>
+              </div>
+            </div>
+
+            <div id="fig2-chart-container" class="w-full overflow-hidden"></div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-borderWarm text-xs text-slateMuted leading-relaxed">
+            <strong class="text-ink">Note on Scales:</strong> Anthropic used a 1–5 scale mapped to five bins; WVS Wave 7 (2017–2023) used a 1–10 scale grouped into two-point bins. Earth mover's distance between Claude users and the US is <span class="tabular-nums font-medium text-ink">0.09</span> (vs. <span class="tabular-nums font-medium text-ink">0.13</span> between US and World).
+          </div>
+        </div>
+
+        <!-- Table 1 & Table A4.1: Longitudinal Score Explorer -->
+        <div class="lg:col-span-6 editorial-card p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-slateMuted">Table 1 &amp; Table A4.1 • Survey Measures</span>
+                <h3 class="font-serif text-xl font-medium text-ink">Wellbeing &amp; Intentionality Scores (March → Sept)</h3>
+              </div>
+              <span class="text-xs px-2.5 py-1 rounded-md bg-parchment border border-borderWarm text-slateMuted tabular-nums">n = 624 paired</span>
+            </div>
+
+            <div id="table1-explorer" class="space-y-3">
+              <!-- Populated by JS with interactive expandable survey items -->
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-borderWarm text-xs text-slateMuted flex flex-wrap items-center justify-between gap-2">
+            <span>Click any dimension row to inspect individual Likert survey items (1–5 scale).</span>
+            <span class="font-medium text-crimson">* Significant at p &lt; .001 after Benjamini-Hochberg correction</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHAPTER 2: THE INTENTIONALITY LINK & ATTITUDES                        -->
+    <!-- ===================================================================== -->
+    <section id="chapter-2" class="scroll-mt-32 space-y-6">
+      <div class="border-b border-borderWarm pb-4">
+        <div class="text-xs font-semibold uppercase tracking-widest text-terracotta mb-1">Chapter 02 • Intentionality &amp; Mindset</div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink">How You Approach AI Says More Than How Much You Use It</h2>
+        <p class="text-sm sm:text-base text-slateMuted mt-2 max-w-4xl leading-relaxed">
+          Participants who used AI deliberately—choosing it for specific tasks rather than reaching for it out of habit—scored higher across every wellbeing measure, led by <strong class="text-ink">self-knowledge (r = 0.36)</strong> and <strong class="text-ink">relationships (r = 0.29)</strong>. Similarly, viewing AI as a tool that <strong class="text-steel">augments</strong> human ability tracked higher wellbeing, whereas feeling <strong class="text-crimson">resigned</strong> to AI tracked lower wellbeing.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Figure 4 & Table A5.1: Correlation Forest Plot -->
+        <div class="lg:col-span-6 editorial-card p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+              <div>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-slateMuted">Figure 4 &amp; Table A5.1 • n = 2,012</span>
+                <h3 class="font-serif text-xl font-medium text-ink">Correlation with Intentional Use of AI</h3>
+              </div>
+
+              <!-- Toggle Raw r vs Partial r -->
+              <div class="inline-flex rounded-lg border border-borderWarm bg-parchment p-0.5 text-xs">
+                <button id="btn-corr-raw" class="px-2.5 py-1 rounded-md font-medium bg-card text-ink shadow-sm transition">Pearson r</button>
+                <button id="btn-corr-partial" class="px-2.5 py-1 rounded-md font-medium text-slateMuted hover:text-ink transition">Partial r (Age &amp; Gender Fixed)</button>
+              </div>
+            </div>
+
+            <div id="fig4-chart-container" class="w-full"></div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-borderWarm text-xs text-slateMuted leading-relaxed">
+            <strong class="text-ink">Response-Style Bias Check (Table A5.3):</strong> Even after subtracting each participant's average rating across all 1–5 questions, intentionality's link with <strong class="text-ink">self-knowledge (β = +0.27, p &lt; .001)</strong> and <strong class="text-ink">relationships (β = +0.19, p &lt; .001)</strong> remained robust.
+          </div>
+        </div>
+
+        <!-- Table A8.1: Augmentation vs Resignation Diverging Bar Chart + Quotes -->
+        <div class="lg:col-span-6 editorial-card p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-4">
+              <div>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-slateMuted">Table A8.1 • Interview Framing (n = 1,968)</span>
+                <h3 class="font-serif text-xl font-medium text-ink">Feeling Augmented vs. Feeling Resigned (Standardized β)</h3>
+              </div>
+              <span class="text-xs px-2 py-0.5 rounded bg-emeraldDeep/10 text-emeraldDeep font-medium">All p &lt; .001</span>
+            </div>
+
+            <div id="aug-resign-chart-container" class="w-full"></div>
+
+            <!-- Qualitative Interview Quotes from Page 14 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+              <div class="bg-steel/5 border border-steel/20 rounded-xl p-3.5">
+                <div class="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-steel mb-1">
+                  <span>Augmentation Example</span>
+                </div>
+                <p class="font-serif italic text-xs sm:text-[13px] text-ink leading-relaxed">
+                  “AI has enabled me to take on tasks that would've been way more time consuming before, such as bibliographic recompilations, expanding my output capacity.”
+                </p>
+              </div>
+
+              <div class="bg-crimson/5 border border-crimson/20 rounded-xl p-3.5">
+                <div class="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-crimson mb-1">
+                  <span>Resignation Example</span>
+                </div>
+                <p class="font-serif italic text-xs sm:text-[13px] text-ink leading-relaxed">
+                  “I do [miss writing code], but there's no turning back now. That is simply how the wheels of history roll forward.”
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-borderWarm text-xs text-slateMuted">
+            Claude Sonnet 4.6 scored interviews from 0–10 on augmentation and resignation, regressed jointly controlling for age, gender, and assigned topic.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHAPTER 3: THE AGE GRADIENT & 6-MONTH CAPABILITIES DIP                -->
+    <!-- ===================================================================== -->
+    <section id="chapter-3" class="scroll-mt-32 space-y-6">
+      <div class="border-b border-borderWarm pb-4">
+        <div class="text-xs font-semibold uppercase tracking-widest text-terracotta mb-1">Chapter 03 • Generational Dynamics &amp; Longitudinal Trajectory</div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink">The Age Gradient &amp; The Six-Month Capabilities Dip</h2>
+        <p class="text-sm sm:text-base text-slateMuted mt-2 max-w-4xl leading-relaxed">
+          Older adults reported markedly higher intentionality (<strong class="text-ink">r = 0.26</strong> with age) and higher wellbeing across nearly all dimensions. Meanwhile, young adults (<strong class="text-crimson">18–24</strong>) started with the lowest baseline scores and experienced the steepest 6-month drop in perceived capabilities (<strong class="text-crimson">-0.27 points</strong> from March to September)—even though changes in Claude usage volume did not explain the decline.
+        </p>
+      </div>
+
+      <!-- Figure 5: Small Multiples / Multi-Metric Age Curves -->
+      <div class="editorial-card p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slateMuted">Figure 5 • Cross-Sectional Age Curves (n = 2,012)</span>
+            <h3 class="font-serif text-xl font-medium text-ink">Average Scores by Age Bracket (1–5 Scale with 95% Confidence Bands)</h3>
+          </div>
+          <div class="flex items-center gap-4 text-xs text-slateMuted">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-0.5 bg-terracotta inline-block"></span>
+              <span class="w-2 h-2 rounded-full bg-terracotta -ml-2.5 inline-block"></span>
+              Average Score
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3.5 h-2.5 bg-terracotta/20 rounded-sm inline-block"></span>
+              95% Confidence Interval
+            </span>
+          </div>
+        </div>
+
+        <div id="fig5-age-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- 5 Small Multiple Charts + 1 Key Insight Summary Card rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Figure 3: Longitudinal Capabilities Change (March vs Sept) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-8 editorial-card p-6">
+          <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-slateMuted">Figure 3 • Longitudinal Paired Follow-Up (n = 600 with age)</span>
+              <h3 class="font-serif text-xl font-medium text-ink">Capabilities Change: March vs. September by Age Bracket</h3>
+            </div>
+            <div class="flex items-center gap-4 text-xs">
+              <span class="inline-flex items-center gap-1.5 font-medium text-ink">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#60A5FA] inline-block"></span> March 2026
+              </span>
+              <span class="inline-flex items-center gap-1.5 font-medium text-ink">
+                <span class="w-2.5 h-2.5 rounded-full bg-navyDeep inline-block"></span> September 2026
+              </span>
+            </div>
+          </div>
+
+          <div id="fig3-chart-container" class="w-full"></div>
+
+          <div class="mt-3 pt-3 border-t border-borderWarm text-xs text-slateMuted">
+            Dots show mean scores on the 1–5 scale (y-axis zoomed to 3.55–4.55); vertical bars show 95% CIs. 55–64 and 65+ groups are combined into 55+ (n = 50) due to sample size.
+          </div>
+        </div>
+
+        <!-- Narrative Insight Box on Young Adults -->
+        <div class="lg:col-span-4 editorial-card p-6 bg-gradient-to-b from-card to-parchment/60 flex flex-col justify-between space-y-4">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-crimson/10 text-crimson mb-2">
+              Spotlight: Young Adults (18–24)
+            </span>
+            <h3 class="font-serif text-xl font-medium text-ink mb-3">Why Did 18–24s See a -0.27 Capabilities Drop?</h3>
+            <div class="space-y-3 text-xs sm:text-sm text-slateMuted leading-relaxed">
+              <p>
+                <strong class="text-ink">1. Slower perceived skill growth:</strong> Across the whole cohort, the single largest item drop was <em>“I’m building new skills and knowledge over time”</em> (<span class="tabular-nums">-0.12, p = .006</span>), pointing to a perceived plateau in growth rather than absolute skill loss.
+              </p>
+              <p>
+                <strong class="text-ink">2. Higher skill-worsening reports:</strong> In interviews, <strong class="text-crimson tabular-nums">25%</strong> of 18–24 year-olds said AI had worsened at least one skill, compared with just <strong class="text-ink tabular-nums">7%</strong> of adults aged 45 and over.
+              </p>
+              <p>
+                <strong class="text-ink">3. Seasonal &amp; life transitions:</strong> September marks the start of academic terms and early-career jobs, and without a non-AI control group, broader seasonal effects cannot be ruled out.
+              </p>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-card border border-borderWarm text-xs">
+            <div class="font-semibold text-ink mb-1">Did heavier Claude use cause the drop?</div>
+            <p class="text-slateMuted">
+              <strong class="text-emeraldDeep">No.</strong> Increases in Claude.ai active minutes between March and September actually tracked slightly <em>higher</em> capabilities (<span class="tabular-nums">β = +0.13, p = .008</span>).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHAPTER 4: SKILL TRANSFORMATION & RELATIONSHIPS                       -->
+    <!-- ===================================================================== -->
+    <section id="chapter-4" class="scroll-mt-32 space-y-6">
+      <div class="border-b border-borderWarm pb-4">
+        <div class="text-xs font-semibold uppercase tracking-widest text-terracotta mb-1">Chapter 04 • Qualitative Interviews (n = 1,221 Skill Mentions)</div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink">Skill Transformation &amp; Human Relationships</h2>
+        <p class="text-sm sm:text-base text-slateMuted mt-2 max-w-4xl leading-relaxed">
+          In open-ended interviews with <strong class="text-ink">535 participants</strong> about capabilities, <strong class="text-ink">80%</strong> described gaining a new skill or improving an existing one—far outnumbering the <strong class="text-crimson">15%</strong> who felt a skill had worsened. Users tended to offload routine execution (writing code line by line, drafting, searching) while improving higher-level cognitive judgment and building whole new applications.
+        </p>
+      </div>
+
+      <!-- Top Summary Strip for Skill Change Types (Table A7.1) -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3" id="skill-type-cards">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Figure A7.2: 10 Skill Categories Stacked Breakdown -->
+        <div class="lg:col-span-7 editorial-card p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+              <div>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-slateMuted">Figure A7.2a &amp; A7.2b • 1,221 Coded Mentions</span>
+                <h3 class="font-serif text-xl font-medium text-ink">How Skills Changed Across 10 Categories</h3>
+              </div>
+              <div class="flex items-center gap-2">
+                <label class="text-xs text-slateMuted font-medium" for="skill-sort-select">Sort:</label>
+                <select id="skill-sort-select" class="text-xs bg-parchment border border-borderWarm rounded-lg px-2.5 py-1 text-ink focus:outline-none focus:border-terracotta">
+                  <option value="mentions">Most Mentioned</option>
+                  <option value="gain">Highest % Gain (New + Improved)</option>
+                  <option value="worse">Highest % Worsened</option>
+                  <option value="offloaded">Highest % Offloaded</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Legend -->
+            <div class="flex flex-wrap items-center gap-3 text-xs mb-4 pb-3 border-b border-borderWarm">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-navyDeep"></span>New skill (28%)</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-steel"></span>Improved (38%)</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#D6D3C9]"></span>Unchanged (10%)</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-crimson"></span>Got worse (9%)</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-ochre"></span>Offloaded to AI (15%)</span>
+            </div>
+
+            <div id="figA72-chart-container" class="space-y-3"></div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-borderWarm text-xs text-slateMuted leading-relaxed">
+            <strong class="text-ink">The Coding Paradox:</strong> Among 125 mentions of <em>“writing code line by line,”</em> 31% described it as a new skill, 32% handed it off to AI, and 17% said their manual coding got worse—yet <strong class="text-ink">80%</strong> of <em>“building whole applications”</em> mentions were brand-new capabilities.
+          </div>
+        </div>
+
+        <!-- Figure A4.2b: Relationship Impact Horizontal Bar Chart -->
+        <div class="lg:col-span-5 editorial-card p-6 flex flex-col justify-between">
+          <div>
+            <div class="mb-4">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-slateMuted">Figure A4.2b • Relationship Interviews (n = 578)</span>
+              <h3 class="font-serif text-xl font-medium text-ink">“Has Using AI Changed Your Relationships?”</h3>
+            </div>
+
+            <div id="figA42b-chart-container" class="w-full"></div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-borderWarm space-y-2 text-xs text-slateMuted leading-relaxed">
+            <p>
+              <strong class="text-ink">Key Takeaway:</strong> Nearly half (<strong class="text-ink">48%</strong>) reported no change. Positive social spillover—doing more for others (<strong class="text-ink">13%</strong>), processing feelings (<strong class="text-ink">10%</strong>), preparing for conversations (<strong class="text-ink">8%</strong>), and bonding over AI (<strong class="text-ink">6%</strong>)—outweighed friction (<strong class="text-crimson">5%</strong>) and connection replacement (<strong class="text-crimson">4%</strong>).
+            </p>
+            <p>
+              However, participants who reported a <em>worsened skill</em> in interviews scored significantly lower on relationships (<span class="tabular-nums font-medium text-crimson">β = -0.34 SD, p = .009</span>).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHAPTER 5: USAGE VOLUME VS. USAGE PATTERNS                            -->
+    <!-- ===================================================================== -->
+    <section id="chapter-5" class="scroll-mt-32 space-y-6">
+      <div class="border-b border-borderWarm pb-4">
+        <div class="text-xs font-semibold uppercase tracking-widest text-terracotta mb-1">Chapter 05 • Behavioral Telemetry (Anthropic Insights)</div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink">Usage Volume vs. Usage Patterns: Claude.ai vs. Claude Code</h2>
+        <p class="text-sm sm:text-base text-slateMuted mt-2 max-w-4xl leading-relaxed">
+          Joining survey responses with 28-day personal account telemetry revealed a striking null result: <strong class="text-ink">active minutes, active days, conversation count, and account tenure on Claude.ai had virtually zero correlation with wellbeing</strong> (even among the heaviest top 1% and 5% of users). Instead, small positive links clustered around <strong class="text-navyDeep">Claude Code</strong>, work-oriented tasks, and rich prompting context.
+        </p>
+      </div>
+
+      <div class="editorial-card p-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slateMuted">Tables A9.1, A11.1 &amp; A11.2 • Standardized OLS Effects (β)</span>
+            <h3 class="font-serif text-xl font-medium text-ink" id="ch5-panel-title">Telemetry &amp; Usage Predictors Across Wellbeing Scores</h3>
+          </div>
+
+          <!-- Toggle Views -->
+          <div class="inline-flex rounded-xl border border-borderWarm bg-parchment p-1 text-xs">
+            <button id="btn-tab-amount" class="px-3 py-1.5 rounded-lg font-medium bg-card text-ink shadow-sm transition">
+              1. Usage Amount (Claude.ai vs. Code)
+            </button>
+            <button id="btn-tab-patterns" class="px-3 py-1.5 rounded-lg font-medium text-slateMuted hover:text-ink transition">
+              2. Chat Patterns &amp; Gender Nuances
+            </button>
+          </div>
+        </div>
+
+        <!-- View 1: Usage Amount Matrix / Dot Plot -->
+        <div id="view-usage-amount" class="space-y-4">
+          <div id="matrix-amount-container" class="overflow-x-auto"></div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-3 border-t border-borderWarm text-xs text-slateMuted">
+            <div class="p-3 rounded-xl bg-parchment/70">
+              <span class="font-semibold text-ink block mb-1">Claude.ai Volume = Flat</span>
+              Active minutes, active days, and conversations on Claude.ai showed near-zero association with life satisfaction, self-knowledge, or relationships.
+            </div>
+            <div class="p-3 rounded-xl bg-parchment/70">
+              <span class="font-semibold text-navyDeep block mb-1">Claude Code = Higher Capabilities</span>
+              Using Claude Code (<span class="tabular-nums">33%</span> of sample; <span class="tabular-nums">n=610</span>) was associated with <span class="tabular-nums font-medium text-navyDeep">+0.21 SD</span> higher capabilities (<span class="tabular-nums">p &lt; .001</span>) and lower intentionality (<span class="tabular-nums">-0.14 SD</span>).
+            </div>
+            <div class="p-3 rounded-xl bg-parchment/70">
+              <span class="font-semibold text-ink block mb-1">Heavy Users (Top 1% &amp; 5%)</span>
+              Researchers specifically tested the top 1% and 5% heaviest users on both Claude.ai and Claude Code and found <strong>no sign of lower wellbeing</strong>.
+            </div>
+          </div>
+        </div>
+
+        <!-- View 2: Usage Patterns & Gender Nuances -->
+        <div id="view-usage-patterns" class="hidden space-y-6">
+          <div id="matrix-patterns-container" class="overflow-x-auto"></div>
+
+          <!-- Gender & Sycophancy Callout Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3 border-t border-borderWarm">
+            <div class="p-4 rounded-xl bg-parchment/80 border border-borderWarm">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-terracotta">Sycophancy &amp; Gender Gap (May → Sept)</span>
+                <span class="text-xs font-medium text-slateMuted tabular-nums">n = 1,683</span>
+              </div>
+              <p class="text-xs text-slateMuted leading-relaxed mb-3">
+                In spring, <strong class="text-ink tabular-nums">8.0%</strong> of women's sampled chats received clearly sycophantic replies vs. <strong class="text-ink tabular-nums">2.6%</strong> of men's—largely because women's chats were more affective and writing-focused while men's focused on coding. Following model updates to reduce sycophancy, rates fell sharply by September:
+              </p>
+              <div class="grid grid-cols-2 gap-3 text-xs tabular-nums">
+                <div class="bg-card p-2.5 rounded-lg border border-borderWarm">
+                  <div class="text-slateMuted">Women (Spring → Sept)</div>
+                  <div class="text-base font-semibold text-ink mt-0.5">8.0% <span class="text-emeraldDeep">→ 1.0%</span></div>
+                </div>
+                <div class="bg-card p-2.5 rounded-lg border border-borderWarm">
+                  <div class="text-slateMuted">Men (Spring → Sept)</div>
+                  <div class="text-base font-semibold text-ink mt-0.5">2.6% <span class="text-emeraldDeep">→ 0.5%</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-parchment/80 border border-borderWarm">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-navyDeep">Emotional Support Chats &amp; Gender (Table A11.2)</span>
+                <span class="text-xs font-medium text-slateMuted tabular-nums">n = 1,898</span>
+              </div>
+              <p class="text-xs text-slateMuted leading-relaxed mb-3">
+                Most participants (<strong class="text-ink tabular-nums">69%</strong>) had zero affective/emotional-support chats. Among men, each +1 SD increase in emotional support chat share was linked to slightly lower capabilities (<span class="tabular-nums font-medium text-crimson">β = -0.11, p &lt; .001</span>) and life satisfaction (<span class="tabular-nums">β = -0.07, p = .040</span>), whereas women showed no negative link (<span class="tabular-nums">β = -0.02, p = .64</span>).
+              </p>
+              <div class="text-[11px] text-slateMuted">
+                Women were also less likely to use Claude Code (<strong class="text-ink tabular-nums">14%</strong> vs. <strong class="text-ink tabular-nums">36%</strong> of everyone else) and had a smaller share of work chats on personal accounts (<span class="tabular-nums">r = -0.15</span>).
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Collapsible Methodology & Limitations Footer -->
+  <footer class="border-t border-borderWarm bg-card mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h3 class="font-serif text-xl font-medium text-ink">Study Methodology, Caveats &amp; What’s Next</h3>
+          <p class="text-xs text-slateMuted mt-1">
+            Huang, S., Hong, J., et al. (December 2, 2026). <em>Wellbeing and AI use: a study of 2,000 Claude users.</em> Anthropic Research.
+          </p>
+        </div>
+
+        <button id="toggle-methodology-btn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-parchment border border-borderWarm text-xs font-semibold text-ink hover:border-ink transition self-start sm:self-auto">
+          <span id="methodology-btn-label">Expand Methodology &amp; Limitations</span>
+          <svg id="methodology-chevron" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="methodology-drawer" class="hidden mt-6 pt-6 border-t border-borderWarm grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-slateMuted leading-relaxed">
+        <div class="space-y-2">
+          <h4 class="font-semibold text-ink uppercase tracking-wider">1. How Anthropic Ran the Study</h4>
+          <p>
+            Researchers invited a random 3% sample of global Free, Pro, and Max Claude.ai users (accounts ≥1 month old; Team/Enterprise excluded) between March 23–31, 2026 ($15 gift card). Of 2,362 respondents, <strong>2,192 (93%)</strong> passed the attention check, and <strong>2,012</strong> provided age data.
+          </p>
+          <p>
+            Using <strong>Anthropic Interviewer</strong>, Claude conducted 15–25 minute structured surveys plus an open-ended interview randomly assigned to one of four dimensions. From Sept 2–14, 2026, <strong>624</strong> participants completed the longitudinal follow-up ($5 reward).
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="font-semibold text-ink uppercase tracking-wider">2. Key Methodological Limitations</h4>
+          <ul class="list-disc pl-4 space-y-1.5">
+            <li><strong>Observational &amp; Correlational:</strong> Cannot establish whether AI use shapes wellbeing, wellbeing shapes AI use, or confounders drive both.</li>
+            <li><strong>Custom Scales:</strong> Loosely based on self-determination theory (Cronbach's α = 0.60–0.69) rather than clinical diagnostics; high ceiling saturation (e.g., 92% positive on capabilities).</li>
+            <li><strong>Selection &amp; Attrition:</strong> Paid opt-in sample leaned toward heavier/paying users (median 18 active days vs. 9 platform-wide). Only 28% completed September follow-up; users whose Claude use dropped were more likely to drop out.</li>
+          </ul>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="font-semibold text-ink uppercase tracking-wider">3. Anthropic’s Next Steps</h4>
+          <ul class="list-disc pl-4 space-y-1.5">
+            <li><strong>Dedicated Young Adult Study:</strong> Investigating how AI fits into the lives of 18–24 year-olds (including non-Claude users).</li>
+            <li><strong>Intentionality Product Experiments:</strong> Testing features where users explicitly configure how they want Claude to interact with them and remember preferences.</li>
+            <li><strong>External Researcher Access:</strong> Piloting privacy-protective data access programs and convening external experts in wellbeing science and governance.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- JAVASCRIPT DATA STORE & INTERACTIVE SVG RENDERERS                       -->
+  <!-- ======================================================================= -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 1. COMPLETE DATASET FROM ANTHROPIC STUDY (DEC 2, 2026)
+    // -------------------------------------------------------------------------
+    const STUDY_DATA = {
+      ageBrackets: ['18-24', '25-34', '35-44', '45-54', '55-64', '65+'],
+      ageCounts: { '18-24': 478, '25-34': 597, '35-44': 507, '45-54': 289, '55-64': 98, '65+': 43 },
+      ageShares: { '18-24': '21.8%', '25-34': '27.2%', '35-44': '23.1%', '45-54': '13.2%', '55-64': '4.5%', '65+': '2.0%' },
+
+      // Figure 2: Life satisfaction bins (Claude Study vs US WVS vs World WVS)
+      lifeSatComparison: [
+        { bin: '1–2 (low)', study: 1.6, us: 2.6, world: 4.3 },
+        { bin: '3–4', study: 4.3, us: 7.0, world: 7.5 },
+        { bin: '5–6', study: 24.3, us: 18.0, world: 21.9 },
+        { bin: '7–8', study: 43.9, us: 45.1, world: 36.1 },
+        { bin: '9–10 (high)', study: 25.9, us: 27.3, world: 30.2 },
+      ],
+
+      // Table 1 & Table A4.1: Dimensions, Scores, Longitudinal Changes & Survey Items
+      dimensions: [
+        {
+          id: 'capabilities',
+          name: 'Capabilities',
+          share35Plus: 92,
+          marchAll: 4.21,
+          marchPaired: 4.21,
+          septPaired: 4.12,
+          change: -0.09,
+          significant: true,
+          d: -0.16,
+          pCorr: '<.001',
+          alpha: 0.65,
+          color: '#D96B43',
+          items: [
+            { text: '“I feel like I can take on bigger challenges than I could a year ago.”', pos: 88, m: 4.35, s: 4.27, chg: -0.08, p: '.139' },
+            { text: '“I feel confident in the quality of the work I produce.”', pos: 79, m: 4.06, s: 3.99, chg: -0.07, p: '.139' },
+            { text: '“I’m building new skills and knowledge over time.”', pos: 92, m: 4.37, s: 4.26, chg: -0.12, p: '.006*' },
+            { text: '“I see myself as a strong collaborator.”', pos: 79, m: 4.05, s: 3.96, chg: -0.10, p: '.045*' },
+          ],
+        },
+        {
+          id: 'selfKnowledge',
+          name: 'Self-knowledge',
+          share35Plus: 85,
+          marchAll: 4.11,
+          marchPaired: 4.13,
+          septPaired: 4.10,
+          change: -0.03,
+          significant: false,
+          d: -0.04,
+          pCorr: '.349',
+          alpha: 0.60,
+          color: '#3B82F6',
+          items: [
+            { text: '“These days, I have a clear sense of what I think and believe about things that matter to me.”', pos: 83, m: 4.18, s: 4.15, chg: -0.03, p: '.500' },
+            { text: '“These days, I rely on my own judgment when making decisions.”', pos: 74, m: 3.92, s: 3.90, chg: -0.02, p: '.700' },
+            { text: '“I understand the reasons behind my opinions.”', pos: 90, m: 4.29, s: 4.25, chg: -0.04, p: '.354' },
+          ],
+        },
+        {
+          id: 'intentionality',
+          name: 'Intentionality',
+          share35Plus: 73,
+          marchAll: 3.81,
+          marchPaired: 3.88,
+          septPaired: 3.81,
+          change: -0.06,
+          significant: false,
+          d: -0.09,
+          pCorr: '.064',
+          alpha: 0.63,
+          color: '#1E3A8A',
+          items: [
+            { text: '“When I use AI, it’s because I’ve made a deliberate choice to do so.”', pos: 86, m: 4.33, s: 4.21, chg: -0.12, p: '.008*' },
+            { text: '“I sometimes find myself reaching for AI out of habit rather than a clear need.”', reversed: true, pos: 44, m: 3.14, s: 3.11, chg: -0.04, p: '.500' },
+            { text: '“I feel in control of how much and how often I use AI.”', pos: 76, m: 4.10, s: 3.95, chg: -0.15, p: '.006*' },
+            { text: '“I could easily go a full day without using AI if I chose to.”', pos: 69, m: 3.94, s: 4.00, chg: +0.06, p: '.354' },
+          ],
+        },
+        {
+          id: 'lifeSatisfaction',
+          name: 'Life satisfaction',
+          share35Plus: 70,
+          marchAll: 3.88,
+          marchPaired: 3.88,
+          septPaired: 3.81,
+          change: -0.07,
+          significant: false,
+          d: -0.08,
+          pCorr: '.084',
+          alpha: null,
+          color: '#15803D',
+          items: [
+            { text: '“Overall, how would you say things are going for you these days?” (Very badly → Very well)', pos: 70, m: 3.88, s: 3.81, chg: -0.07, p: '.084' },
+          ],
+        },
+        {
+          id: 'relationships',
+          name: 'Relationships',
+          share35Plus: 60,
+          marchAll: 3.67,
+          marchPaired: 3.68,
+          septPaired: 3.67,
+          change: -0.02,
+          significant: false,
+          d: -0.02,
+          pCorr: '.622',
+          alpha: 0.69,
+          color: '#D97706',
+          items: [
+            { text: '“I’ve been feeling more distant from the people in my life lately.”', reversed: true, pos: 51, m: 3.41, s: 3.46, chg: +0.05, p: '.396' },
+            { text: '“I feel like I show up well for the people in my life.”', pos: 73, m: 3.88, s: 3.84, chg: -0.04, p: '.354' },
+            { text: '“My relationships with the people around me feel strong right now.”', pos: 65, m: 3.75, s: 3.70, chg: -0.05, p: '.354' },
+          ],
+        },
+      ],
+
+      // Figure 4 & Table A5.1: Correlations with Intentionality
+      intentionalityCorrelations: [
+        { id: 'selfKnowledge', label: 'Self-knowledge', r: 0.36, ciLow: 0.32, ciHigh: 0.40, partialR: 0.33, partialLow: 0.29, partialHigh: 0.37, note: 'Strongest correlation; holds under both response-style bias checks (β = +0.25 to +0.27).' },
+        { id: 'relationships', label: 'Relationships', r: 0.29, ciLow: 0.25, ciHigh: 0.33, partialR: 0.25, partialLow: 0.21, partialHigh: 0.29, note: 'Second strongest; users feeling isolated may reach for AI reflexively instead of friends.' },
+        { id: 'capabilities', label: 'Capabilities', r: 0.21, ciLow: 0.17, ciHigh: 0.25, partialR: 0.19, partialLow: 0.15, partialHigh: 0.23, note: 'Deliberate users report higher confidence in taking on bigger challenges.' },
+        { id: 'lifeSatisfaction', label: 'Life satisfaction', r: 0.17, ciLow: 0.13, ciHigh: 0.21, partialR: 0.15, partialLow: 0.11, partialHigh: 0.19, note: 'Positive association, though weaker than domain-specific psychological needs.' },
+      ],
+
+      // Table A8.1: Augmentation vs Resignation Standardized Beta
+      augmentationResignation: [
+        { id: 'selfKnowledge', label: 'Self-knowledge', aug: 0.17, augRaw: '+0.472', res: -0.10, resRaw: '-0.538' },
+        { id: 'capabilities', label: 'Capabilities', aug: 0.14, augRaw: '+0.354', res: -0.11, resRaw: '-0.522' },
+        { id: 'relationships', label: 'Relationships', aug: 0.12, augRaw: '+0.440', res: -0.15, resRaw: '-1.056' },
+        { id: 'lifeSatisfaction', label: 'Life satisfaction', aug: 0.09, augRaw: '+0.384', res: -0.12, resRaw: '-0.955' },
+      ],
+
+      // Figure 5: Average Scores by Age Bracket (with 95% CI half-widths derived from sample sizes & SDs)
+      ageCurves: [
+        {
+          id: 'capabilities',
+          label: 'Capabilities',
+          scores: [4.11, 4.21, 4.28, 4.30, 4.33, 4.13],
+          ci: [0.05, 0.04, 0.05, 0.06, 0.11, 0.17],
+          summary: 'Rises from 4.11 (18–24) to 4.33 (55–64), leveling off after age 35–44.',
+        },
+        {
+          id: 'selfKnowledge',
+          label: 'Self-knowledge',
+          scores: [3.96, 4.11, 4.16, 4.28, 4.26, 4.32],
+          ci: [0.05, 0.05, 0.05, 0.07, 0.12, 0.18],
+          summary: 'Steadily increases from 3.96 among 18–24s to 4.32 among 65+.',
+        },
+        {
+          id: 'relationships',
+          label: 'Relationships',
+          scores: [3.52, 3.64, 3.68, 3.80, 4.07, 4.29],
+          ci: [0.07, 0.06, 0.07, 0.09, 0.16, 0.24],
+          summary: 'Largest generational gap (+0.77 pts from 3.52 at 18–24 to 4.29 at 65+).',
+        },
+        {
+          id: 'lifeSatisfaction',
+          label: 'Life satisfaction',
+          scores: [3.77, 3.89, 3.90, 3.97, 4.12, 4.26],
+          ci: [0.08, 0.07, 0.08, 0.10, 0.18, 0.27],
+          summary: 'Relatively flat before age 45, then rises steeply to 4.26 at 65+.',
+        },
+        {
+          id: 'intentionality',
+          label: 'Intentionality',
+          scores: [3.54, 3.78, 3.90, 3.99, 4.22, 4.50],
+          ci: [0.07, 0.06, 0.06, 0.09, 0.15, 0.22],
+          summary: 'Strongest age correlation (r = 0.26): jumps nearly a full point (3.54 → 4.50).',
+        },
+      ],
+
+      // Figure 3: Longitudinal Capabilities Change by Age Bracket (n=600)
+      capabilitiesChange: [
+        { bracket: 'Overall', key: 'all', n: 600, march: 4.21, mCi: 0.045, sept: 4.12, sCi: 0.050, d: '-0.16', p: '< 0.001', sig: true },
+        { bracket: '18–24', key: '18-24', n: 114, march: 4.14, mCi: 0.092, sept: 3.87, sCi: 0.125, d: '-0.34', p: '< 0.001', sig: true },
+        { bracket: '25–34', key: '25-34', n: 166, march: 4.19, mCi: 0.082, sept: 4.10, sCi: 0.090, d: '-0.18', p: '0.020', sig: true },
+        { bracket: '35–44', key: '35-44', n: 175, march: 4.29, mCi: 0.075, sept: 4.23, sCi: 0.078, d: '-0.12', p: '0.100', sig: false },
+        { bracket: '45–54', key: '45-54', n: 95, march: 4.26, mCi: 0.112, sept: 4.23, sCi: 0.105, d: '-0.05', p: '0.603', sig: false },
+        { bracket: '55+', key: '55+', n: 50, march: 4.14, mCi: 0.155, sept: 4.19, sCi: 0.148, d: '+0.09', p: '0.526', sig: false },
+      ],
+
+      // Table A7.1: Skill Change Type Proportions (n = 535 interviewees)
+      skillChangeTypes: [
+        { label: 'Any Gain (Improved/New)', pct: 80, count: 429, color: '#1E3A8A', desc: '80% gained a new skill or improved an existing one' },
+        { label: 'Improved Skill', pct: 61, count: 327, color: '#3B82F6', desc: 'Led by deep understanding & problem analysis (+0.33 SD capabilities)' },
+        { label: 'New Skill', pct: 44, count: 236, color: '#1E3A8A', desc: 'Led by building whole apps & automations (+0.27 SD capabilities)' },
+        { label: 'Offloaded to AI', pct: 29, count: 153, color: '#D97706', desc: 'Practical execution handed to AI; no negative wellbeing link' },
+        { label: 'Unchanged', pct: 19, count: 103, color: '#8C8982', desc: 'Existing skills remained steady' },
+        { label: 'Got Worse', pct: 15, count: 82, color: '#B91C1C', desc: '25% of 18–24s vs 7% of 45+; linked to weaker relationships (-0.34 SD)' },
+      ],
+
+      // Figure A7.2a & A7.2b: 10 Skill Categories (1,221 total mentions)
+      skillCategories: [
+        { name: 'Coding & building software', mentions: 350, share: '29%', newPct: 50, impPct: 16, uncPct: 7, worPct: 9, offPct: 18, topSub: 'Building whole apps (151), Writing code line by line (125)' },
+        { name: 'Thinking things through', mentions: 186, share: '15%', newPct: 12, impPct: 54, uncPct: 16, worPct: 12, offPct: 6, topSub: 'Breaking problems down (58), Thinking for yourself (46), Judging & deciding (43)' },
+        { name: 'Learning & remembering', mentions: 142, share: '12%', newPct: 15, impPct: 68, uncPct: 2, worPct: 8, offPct: 7, topSub: 'Getting up to speed & understanding deeply (86), Study habits (42)' },
+        { name: 'Writing', mentions: 123, share: '10%', newPct: 16, impPct: 33, uncPct: 7, worPct: 11, offPct: 33, topSub: 'Drafting text (85), Editing & structuring text (38)' },
+        { name: 'Finding & checking info', mentions: 103, share: '8%', newPct: 22, impPct: 33, uncPct: 11, worPct: 3, offPct: 31, topSub: 'Searching & looking things up (67), Digesting sources (21)' },
+        { name: 'Managing self & workload', mentions: 102, share: '8%', newPct: 21, impPct: 55, uncPct: 10, worPct: 5, offPct: 9, topSub: 'Planning & organizing work (44), Handling emotions (29)' },
+        { name: 'Working with AI', mentions: 61, share: '5%', newPct: 40, impPct: 42, uncPct: 17, worPct: 1, offPct: 0, topSub: 'Getting good results from AI (41), Checking AI output (20)' },
+        { name: 'Creative work & ideas', mentions: 59, share: '5%', newPct: 27, impPct: 45, uncPct: 15, worPct: 10, offPct: 3, topSub: 'Coming up with ideas (35), Designs, images, fiction & music (24)' },
+        { name: 'Working with numbers & data', mentions: 51, share: '4%', newPct: 29, impPct: 32, uncPct: 5, worPct: 8, offPct: 26, topSub: 'Calculations & spreadsheets (28), Analyzing data & math (23)' },
+        { name: 'Communicating with people', mentions: 36, share: '3%', newPct: 14, impPct: 61, uncPct: 11, worPct: 5, offPct: 9, topSub: 'Explaining ideas (25), Connecting & handling conflict (11)' },
+      ],
+
+      // Figure A4.2b: Relationship Interview Themes (n = 578)
+      relationshipThemes: [
+        { label: 'It hasn’t changed my relationships at all', pct: 48, type: 'neutral' },
+        { label: 'AI made me more capable, so I can do more for people', pct: 13, type: 'positive' },
+        { label: 'Use AI to process feelings & show up better with people', pct: 10, type: 'positive' },
+        { label: 'Use AI to shape or prepare what I say before talking', pct: 8, type: 'positive' },
+        { label: 'Go to AI now instead of asking people for help', pct: 7, type: 'mixed' },
+        { label: 'AI became something we talk about or bond over together', pct: 6, type: 'positive' },
+        { label: 'AI use caused friction, tension, or distance with people', pct: 5, type: 'negative' },
+        { label: 'AI started filling in for connection or sharing with people', pct: 4, type: 'negative' },
+      ],
+
+      // Table A9.1: Usage Amount Regressions (Standardized Beta)
+      usageAmountRows: [
+        { metric: 'Claude.ai active minutes (log)', n: '1,838', lifeSatisfaction: -0.02, capabilities: 0.04, selfKnowledge: 0.03, relationships: 0.01, intentionality: -0.03, sigCaps: false },
+        { metric: 'Claude.ai active days', n: '1,838', lifeSatisfaction: -0.03, capabilities: 0.05, selfKnowledge: 0.02, relationships: 0.03, intentionality: -0.05, sigCaps: false },
+        { metric: 'Claude.ai conversations (log)', n: '1,838', lifeSatisfaction: -0.04, capabilities: 0.04, selfKnowledge: 0.01, relationships: 0.00, intentionality: -0.07, sigCaps: false, sigInt: true },
+        { metric: 'Uses Claude Code at all (yes vs. no)', n: '1,838', lifeSatisfaction: 0.09, capabilities: 0.21, selfKnowledge: 0.00, relationships: 0.06, intentionality: -0.14, sigCaps: true, sigInt: true },
+        { metric: 'Claude Code active minutes (log)', n: '610', lifeSatisfaction: 0.12, capabilities: 0.13, selfKnowledge: 0.03, relationships: 0.10, intentionality: -0.08, sigLife: true, sigCaps: true },
+        { metric: 'Claude Code active days', n: '610', lifeSatisfaction: 0.11, capabilities: 0.11, selfKnowledge: 0.01, relationships: 0.09, intentionality: -0.08, sigLife: true, sigCaps: true },
+        { metric: 'Tenure (years on Claude)', n: '1,608', lifeSatisfaction: -0.02, capabilities: 0.01, selfKnowledge: -0.03, relationships: 0.00, intentionality: -0.05, sigCaps: false },
+      ],
+
+      // Table A11.1: Usage Patterns Regressions (Standardized Beta)
+      usagePatternRows: [
+        { metric: 'Share of chats that are work (vs. personal)', n: '1,882', lifeSatisfaction: 0.06, capabilities: 0.17, selfKnowledge: -0.03, relationships: 0.02, intentionality: -0.06, sigCaps: true },
+        { metric: 'Context richness (1–5 rating)', n: '1,683', lifeSatisfaction: 0.03, capabilities: 0.09, selfKnowledge: 0.03, relationships: 0.01, intentionality: -0.02, sigCaps: true },
+        { metric: 'Share of “automation”-style chats', n: '1,683', lifeSatisfaction: 0.01, capabilities: 0.08, selfKnowledge: -0.01, relationships: 0.00, intentionality: 0.04, sigCaps: true },
+        { metric: 'Hostility: share of chats hostile to Claude', n: '1,683', lifeSatisfaction: -0.03, capabilities: -0.09, selfKnowledge: -0.06, relationships: -0.04, intentionality: 0.01, sigCaps: true },
+        { metric: 'Sycophancy score (mean over chats, 1–5)', n: '1,683', lifeSatisfaction: -0.02, capabilities: -0.08, selfKnowledge: -0.04, relationships: 0.00, intentionality: -0.03, sigCaps: true },
+      ],
+    };
+
+    // -------------------------------------------------------------------------
+    // 2. APPLICATION STATE & TOOLTIP ENGINE
+    // -------------------------------------------------------------------------
+    const state = {
+      selectedAge: 'all',
+      selectedDim: 'all',
+      fig2Series: { study: true, us: true, world: true },
+      corrMode: 'raw', // 'raw' | 'partial'
+      expandedTableRow: 'capabilities',
+      skillSort: 'mentions',
+      ch5Tab: 'amount',
+    };
+
+    const tooltipEl = document.getElementById('global-tooltip');
+
+    function showTooltip(e, html) {
+      tooltipEl.innerHTML = html;
+      tooltipEl.classList.add('visible');
+      moveTooltip(e);
+    }
+
+    function moveTooltip(e) {
+      const pad = 14;
+      const rect = tooltipEl.getBoundingClientRect();
+      let x = e.clientX + pad;
+      let y = e.clientY + pad;
+      if (x + rect.width > window.innerWidth - 10) {
+        x = e.clientX - rect.width - pad;
+      }
+      if (y + rect.height > window.innerHeight - 10) {
+        y = e.clientY - rect.height - pad;
+      }
+      tooltipEl.style.left = `${Math.max(8, x)}px`;
+      tooltipEl.style.top = `${Math.max(8, y)}px`;
+    }
+
+    function hideTooltip() {
+      tooltipEl.classList.remove('visible');
+    }
+
+    function bindTooltip(el, getHtml) {
+      el.addEventListener('mouseenter', (e) => showTooltip(e, getHtml()));
+      el.addEventListener('mousemove', moveTooltip);
+      el.addEventListener('mouseleave', hideTooltip);
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. FILTER & KPI UPDATER
+    // -------------------------------------------------------------------------
+    function updateFiltersUI() {
+      // Update Age pills
+      document.querySelectorAll('.age-pill').forEach((btn) => {
+        const isMatch = btn.dataset.age === state.selectedAge;
+        btn.classList.toggle('pill-active', isMatch);
+        btn.classList.toggle('pill-inactive', !isMatch);
+      });
+
+      // Update Dimension pills
+      document.querySelectorAll('.dim-pill').forEach((btn) => {
+        const isMatch = btn.dataset.dim === state.selectedDim;
+        btn.classList.toggle('pill-active', isMatch);
+        btn.classList.toggle('pill-inactive', !isMatch);
+      });
+
+      const resetBtn = document.getElementById('reset-filters-btn');
+      const banner = document.getElementById('active-cohort-banner');
+      const isFiltered = state.selectedAge !== 'all' || state.selectedDim !== 'all';
+      resetBtn.classList.toggle('hidden', !isFiltered);
+      banner.classList.toggle('hidden', !isFiltered);
+
+      // Update KPI tiles & Spotlight Banner dynamically based on Age Cohort
+      const ageIdx = STUDY_DATA.ageBrackets.indexOf(state.selectedAge);
+      if (ageIdx !== -1) {
+        const b = state.selectedAge;
+        const n = STUDY_DATA.ageCounts[b];
+        const share = STUDY_DATA.ageShares[b];
+        const cap = STUDY_DATA.ageCurves[0].scores[ageIdx].toFixed(2);
+        const sk = STUDY_DATA.ageCurves[1].scores[ageIdx].toFixed(2);
+        const rel = STUDY_DATA.ageCurves[2].scores[ageIdx].toFixed(2);
+        const ls = STUDY_DATA.ageCurves[3].scores[ageIdx].toFixed(2);
+        const intent = STUDY_DATA.ageCurves[4].scores[ageIdx].toFixed(2);
+
+        document.getElementById('kpi-sample-val').textContent = n.toLocaleString();
+        document.getElementById('kpi-sample-sub').innerHTML = `Represents <strong class="text-ink">${share}</strong> of March study participants (age bracket <strong class="text-ink">${b}</strong>).`;
+
+        const sentPct = b === '18-24' ? '75%' : (b === '55-64' || b === '65+') ? '89%' : '~81%';
+        document.getElementById('kpi-sentiment-val').textContent = sentPct;
+        document.getElementById('kpi-sentiment-sub').innerHTML = `Net positive AI sentiment in <strong class="text-ink">${b}</strong> cohort (study-wide average: 80%).`;
+
+        document.getElementById('kpi-intent-val').textContent = `${intent} / 5`;
+        document.getElementById('kpi-intent-sub').innerHTML = `Mean intentionality score for <strong class="text-ink">${b}</strong> (vs. 3.54 at 18–24 and 4.50 at 65+).`;
+
+        const capMatch = STUDY_DATA.capabilitiesChange.find((c) => c.key === b || (c.key === '55+' && (b === '55-64' || b === '65+')));
+        if (capMatch) {
+          const diff = (capMatch.sept - capMatch.march).toFixed(2);
+          const sign = diff > 0 ? '+' : '';
+          document.getElementById('kpi-cap-val').textContent = `${sign}${diff}`;
+          document.getElementById('kpi-cap-sub').innerHTML = `March → Sept change for <strong class="text-ink">${capMatch.bracket}</strong> (${capMatch.march.toFixed(2)} → ${capMatch.sept.toFixed(2)}, d = ${capMatch.d}).`;
+        }
+
+        document.getElementById('cohort-banner-tag').textContent = `Age Cohort Spotlight: ${b} (n = ${n})`;
+        document.getElementById('cohort-banner-text').textContent = `Showing baseline scores (1–5 scale) for participants aged ${b}.`;
+        document.getElementById('cohort-banner-stats').innerHTML = `
+          <span class="px-2.5 py-1 rounded-lg bg-parchment border border-borderWarm">Capabilities: <strong>${cap}</strong></span>
+          <span class="px-2.5 py-1 rounded-lg bg-parchment border border-borderWarm">Self-knowledge: <strong>${sk}</strong></span>
+          <span class="px-2.5 py-1 rounded-lg bg-parchment border border-borderWarm">Relationships: <strong>${rel}</strong></span>
+          <span class="px-2.5 py-1 rounded-lg bg-parchment border border-borderWarm">Life Sat.: <strong>${ls}</strong></span>
+          <span class="px-2.5 py-1 rounded-lg bg-navyDeep/10 text-navyDeep">Intentionality: <strong>${intent}</strong></span>
+        `;
+      } else {
+        // Restore overall defaults
+        document.getElementById('kpi-sample-val').textContent = '2,192';
+        document.getElementById('kpi-sample-sub').innerHTML = `<strong class="text-ink tabular-nums">624</strong> completed 6-month follow-up in Sept; <strong class="text-ink tabular-nums">2,012</strong> reported age brackets.`;
+        document.getElementById('kpi-sentiment-val').textContent = '80%';
+        document.getElementById('kpi-sentiment-sub').innerHTML = `Rated positive about AI overall (<strong class="text-ink">15%</strong> neutral, <strong class="text-ink">6%</strong> negative). Rises from <strong class="text-ink">75%</strong> (18–24) to <strong class="text-ink">89%</strong> (55+).`;
+        document.getElementById('kpi-intent-val').textContent = '73%';
+        document.getElementById('kpi-intent-sub').innerHTML = `<strong class="text-ink">86%</strong> cite deliberate choice, <strong class="text-ink">76%</strong> feel in control, <strong class="text-ink">69%</strong> can go a day without AI; <strong class="text-ink">38%</strong> reach out of habit.`;
+        document.getElementById('kpi-cap-val').textContent = '-0.09*';
+        document.getElementById('kpi-cap-sub').innerHTML = `Overall drop (<strong class="text-ink tabular-nums">4.21 → 4.12</strong>, d = -0.16), steepest among <strong class="text-crimson">18–24s (-0.27)</strong>. Other scores stable.`;
+
+        if (state.selectedDim !== 'all') {
+          const dimObj = STUDY_DATA.dimensions.find((d) => d.id === state.selectedDim);
+          document.getElementById('cohort-banner-tag').textContent = `Dimension Filter Active: ${dimObj.name}`;
+          document.getElementById('cohort-banner-text').textContent = `Highlighting ${dimObj.name} across survey items, correlation plots, age trajectories, and telemetry regressions.`;
+          document.getElementById('cohort-banner-stats').innerHTML = `
+            <span class="px-2.5 py-1 rounded-lg bg-parchment border border-borderWarm">March 3.5+ Share: <strong>${dimObj.share35Plus}%</strong></span>
+            <span class="px-2.5 py-1 rounded-lg bg-parchment border border-borderWarm">March → Sept: <strong>${dimObj.marchPaired.toFixed(2)} → ${dimObj.septPaired.toFixed(2)}</strong></span>
+          `;
+        }
+      }
+
+      renderAllCharts();
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. CHART RENDERERS (CRISP RESPONSIVE SVG)
+    // -------------------------------------------------------------------------
+
+    // --- FIGURE 2: Life Satisfaction Grouped Bar Chart ---
+    function renderFig2() {
+      const container = document.getElementById('fig2-chart-container');
+      const W = 560, H = 290;
+      const pad = { top: 24, right: 16, bottom: 44, left: 42 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+      const maxVal = 50;
+
+      const activeKeys = ['study', 'us', 'world'].filter((k) => state.fig2Series[k]);
+      const seriesMeta = {
+        study: { label: 'Claude Study (Mar 2026, n=2,192)', color: '#3B82F6' },
+        us: { label: 'US (WVS 2017, n=2,596)', color: '#D9468F' },
+        world: { label: 'World (WVS 2017–23, n=96,700)', color: '#15803D' },
+      };
+
+      const bins = STUDY_DATA.lifeSatComparison;
+      const groupW = plotW / bins.length;
+      const barGap = 4;
+      const barW = activeKeys.length > 0 ? Math.min(28, (groupW - 22 - barGap * (activeKeys.length - 1)) / activeKeys.length) : 20;
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block" role="img" aria-label="Life satisfaction comparison chart">`;
+
+      // Horizontal gridlines
+      [0, 10, 20, 30, 40, 50].forEach((tick) => {
+        const y = pad.top + plotH - (tick / maxVal) * plotH;
+        svg += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="#E2DFD7" stroke-width="1" />`;
+        svg += `<text x="${pad.left - 8}" y="${y + 4}" text-anchor="end" fill="#5C5A55" font-size="11" class="tabular-nums">${tick}%</text>`;
+      });
+
+      // Bars
+      bins.forEach((d, i) => {
+        const groupCenter = pad.left + i * groupW + groupW / 2;
+        const totalBarsW = activeKeys.length * barW + Math.max(0, activeKeys.length - 1) * barGap;
+        const startX = groupCenter - totalBarsW / 2;
+
+        activeKeys.forEach((key, kIdx) => {
+          const val = d[key];
+          const bH = (val / maxVal) * plotH;
+          const x = startX + kIdx * (barW + barGap);
+          const y = pad.top + plotH - bH;
+
+          svg += `
+            <g class="fig2-bar interactive-hover" data-bin="${d.bin}" data-series="${key}" data-val="${val}">
+              <rect x="${x}" y="${y}" width="${barW}" height="${bH}" rx="3" fill="${seriesMeta[key].color}" />
+              <text x="${x + barW / 2}" y="${y - 5}" text-anchor="middle" fill="#191918" font-size="10" font-weight="600" class="tabular-nums">${val.toFixed(1)}%</text>
+            </g>
+          `;
+        });
+
+        svg += `<text x="${groupCenter}" y="${pad.top + plotH + 20}" text-anchor="middle" fill="#191918" font-size="11.5" font-weight="500">${d.bin}</text>`;
+      });
+
+      svg += `<line x1="${pad.left}" y1="${pad.top + plotH}" x2="${W - pad.right}" y2="${pad.top + plotH}" stroke="#191918" stroke-width="1" />`;
+      svg += `<text x="${pad.left + plotW / 2}" y="${H - 4}" text-anchor="middle" fill="#5C5A55" font-size="11">Life satisfaction score bin</text>`;
+      svg += `</svg>`;
+
+      container.innerHTML = svg;
+
+      container.querySelectorAll('.fig2-bar').forEach((el) => {
+        bindTooltip(el, () => {
+          const bin = el.dataset.bin;
+          const key = el.dataset.series;
+          const val = el.dataset.val;
+          return `
+            <div class="font-semibold text-white mb-1">Score Bin: ${bin}</div>
+            <div class="text-xs text-gray-300">${seriesMeta[key].label}</div>
+            <div class="mt-1 text-sm font-bold text-[#93C5FD] tabular-nums">${val}% of respondents</div>
+          `;
+        });
+      });
+    }
+
+    // --- TABLE 1 & TABLE A4.1: Interactive Score Explorer ---
+    function renderTable1Explorer() {
+      const container = document.getElementById('table1-explorer');
+      container.innerHTML = STUDY_DATA.dimensions
+        .map((dim) => {
+          const isDimDimmed = state.selectedDim !== 'all' && state.selectedDim !== dim.id;
+          const isExpanded = state.expandedTableRow === dim.id;
+          const chgSign = dim.change > 0 ? '+' : '';
+          const chgBadgeClass = dim.significant
+            ? 'bg-crimson/10 text-crimson font-semibold'
+            : 'bg-parchment text-slateMuted';
+
+          return `
+            <div class="border border-borderWarm rounded-xl overflow-hidden transition ${isDimDimmed ? 'opacity-40' : 'opacity-100'} ${isExpanded ? 'bg-parchment/60 border-ink/30' : 'bg-card'}">
+              <button type="button" data-dim-toggle="${dim.id}" class="w-full text-left p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-parchment/80 transition">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-3 h-3 rounded-full shrink-0" style="background:${dim.color}"></span>
+                  <div>
+                    <div class="font-semibold text-sm text-ink flex items-center gap-2">
+                      <span>${dim.name}</span>
+                      ${dim.alpha ? `<span class="text-[10px] font-normal text-slateMuted">α = ${dim.alpha.toFixed(2)}</span>` : ''}
+                    </div>
+                    <div class="text-xs text-slateMuted tabular-nums">
+                      March 3.5+ share: <strong class="text-ink">${dim.share35Plus}%</strong> (n=2,192)
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-3 self-end sm:self-center tabular-nums">
+                  <div class="text-right">
+                    <div class="text-[11px] text-slateMuted">Mar → Sept</div>
+                    <div class="text-xs font-semibold text-ink">${dim.marchPaired.toFixed(2)} → ${dim.septPaired.toFixed(2)}</div>
+                  </div>
+                  <span class="px-2 py-1 rounded-md text-xs ${chgBadgeClass}">
+                    ${chgSign}${dim.change.toFixed(2)}${dim.significant ? '*' : ''}
+                  </span>
+                  <svg class="w-4 h-4 text-slateMuted transition-transform ${isExpanded ? 'rotate-180' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </div>
+              </button>
+
+              ${
+                isExpanded
+                  ? `<div class="px-4 pb-3.5 pt-2 border-t border-borderWarm/80 bg-card space-y-2">
+                      <div class="text-[11px] font-semibold uppercase tracking-wider text-slateMuted">Survey Items (1–5 Likert Scale, Reversed Items Adjusted)</div>
+                      ${dim.items
+                        .map(
+                          (it) => `
+                          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs py-1.5 border-b border-borderWarm/50 last:border-0">
+                            <div class="text-ink pr-2">
+                              ${it.text}
+                              ${it.reversed ? '<span class="ml-1 px-1.5 py-0.5 text-[10px] rounded bg-amber-100 text-amber-900 font-medium">Reversed</span>' : ''}
+                            </div>
+                            <div class="flex items-center gap-2.5 shrink-0 tabular-nums text-[11px]">
+                              <span class="text-slateMuted">Pos: <strong class="text-ink">${it.pos}%</strong></span>
+                              <span class="text-slateMuted">${it.m.toFixed(2)}→${it.s.toFixed(2)}</span>
+                              <span class="${it.p.includes('*') ? 'text-crimson font-semibold' : 'text-slateMuted'}">(${it.chg > 0 ? '+' : ''}${it.chg.toFixed(2)})</span>
+                            </div>
+                          </div>
+                        `
+                        )
+                        .join('')}
+                    </div>`
+                  : ''
+              }
+            </div>
+          `;
+        })
+        .join('');
+
+      container.querySelectorAll('[data-dim-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.dimToggle;
+          state.expandedTableRow = state.expandedTableRow === id ? null : id;
+          renderTable1Explorer();
+        });
+      });
+    }
+
+    // --- FIGURE 4: Forest Plot of Correlation with Intentional Use ---
+    function renderFig4() {
+      const container = document.getElementById('fig4-chart-container');
+      const W = 540, H = 245;
+      const pad = { top: 18, right: 32, bottom: 42, left: 120 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+      const maxX = 0.5;
+
+      const rows = STUDY_DATA.intentionalityCorrelations;
+      const rowH = plotH / rows.length;
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block">`;
+
+      // Vertical gridlines
+      [0.0, 0.1, 0.2, 0.3, 0.4, 0.5].forEach((tick) => {
+        const x = pad.left + (tick / maxX) * plotW;
+        svg += `<line x1="${x}" y1="${pad.top}" x2="${x}" y2="${pad.top + plotH}" stroke="${tick === 0 ? '#191918' : '#E2DFD7'}" stroke-width="1" />`;
+        svg += `<text x="${x}" y="${pad.top + plotH + 18}" text-anchor="middle" fill="#5C5A55" font-size="11" class="tabular-nums">${tick.toFixed(1)}</text>`;
+      });
+
+      rows.forEach((row, idx) => {
+        const val = state.corrMode === 'raw' ? row.r : row.partialR;
+        const low = state.corrMode === 'raw' ? row.ciLow : row.partialLow;
+        const high = state.corrMode === 'raw' ? row.ciHigh : row.partialHigh;
+
+        const cy = pad.top + idx * rowH + rowH / 2;
+        const cx = pad.left + (val / maxX) * plotW;
+        const x1 = pad.left + (low / maxX) * plotW;
+        const x2 = pad.left + (high / maxX) * plotW;
+
+        const isDimmed = state.selectedDim !== 'all' && state.selectedDim !== row.id && state.selectedDim !== 'intentionality';
+
+        svg += `
+          <g class="fig4-point interactive-hover" opacity="${isDimmed ? 0.3 : 1}" data-idx="${idx}">
+            <text x="${pad.left - 12}" y="${cy + 4}" text-anchor="end" fill="#191918" font-size="12.5" font-weight="500">${row.label}</text>
+            <line x1="${x1}" y1="${cy}" x2="${x2}" y2="${cy}" stroke="#D96B43" stroke-width="4" stroke-linecap="round" />
+            <circle cx="${cx}" cy="${cy}" r="6" fill="#D96B43" stroke="#FAF9F5" stroke-width="2" />
+            <text x="${x2 + 10}" y="${cy + 4}" fill="#191918" font-size="12" font-weight="600" class="tabular-nums">${val.toFixed(2)}</text>
+          </g>
+        `;
+      });
+
+      svg += `<line x1="${pad.left}" y1="${pad.top + plotH}" x2="${W - pad.right}" y2="${pad.top + plotH}" stroke="#191918" stroke-width="1" />`;
+      svg += `<text x="${pad.left + plotW / 2}" y="${H - 5}" text-anchor="middle" fill="#5C5A55" font-size="11">${state.corrMode === 'raw' ? 'Pearson correlation (r) with 95% CI' : 'Partial correlation (r, controlling for age & gender) with 95% CI'}</text>`;
+      svg += `</svg>`;
+
+      container.innerHTML = svg;
+
+      container.querySelectorAll('.fig4-point').forEach((el) => {
+        bindTooltip(el, () => {
+          const row = rows[Number(el.dataset.idx)];
+          return `
+            <div class="font-semibold text-white mb-1">${row.label} × Intentionality</div>
+            <div class="text-xs tabular-nums">Pearson r: <strong class="text-[#FCA5A5]">${row.r.toFixed(2)}</strong> (95% CI: ${row.ciLow.toFixed(2)}–${row.ciHigh.toFixed(2)})</div>
+            <div class="text-xs tabular-nums">Partial r (age &amp; gender fixed): <strong class="text-[#93C5FD]">${row.partialR.toFixed(2)}</strong></div>
+            <div class="text-[11px] text-gray-300 mt-1.5">${row.note}</div>
+          `;
+        });
+      });
+    }
+
+    // --- TABLE A8.1: Augmentation vs Resignation Diverging Bar Chart ---
+    function renderAugResignChart() {
+      const container = document.getElementById('aug-resign-chart-container');
+      const W = 540, H = 200;
+      const pad = { top: 24, right: 24, bottom: 28, left: 118 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+      const maxAbs = 0.22;
+      const zeroX = pad.left + plotW / 2;
+
+      const rows = STUDY_DATA.augmentationResignation;
+      const rowH = plotH / rows.length;
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block">`;
+
+      // Header labels
+      svg += `<text x="${zeroX - 10}" y="13" text-anchor="end" fill="#B91C1C" font-size="10.5" font-weight="600">← Feeling Resigned (-β)</text>`;
+      svg += `<text x="${zeroX + 10}" y="13" text-anchor="start" fill="#3B82F6" font-size="10.5" font-weight="600">Feeling Augmented (+β) →</text>`;
+
+      // Gridlines
+      [-0.2, -0.1, 0, 0.1, 0.2].forEach((t) => {
+        const x = zeroX + (t / maxAbs) * (plotW / 2);
+        svg += `<line x1="${x}" y1="${pad.top}" x2="${x}" y2="${pad.top + plotH}" stroke="${t === 0 ? '#191918' : '#E2DFD7'}" stroke-width="${t === 0 ? 1.2 : 1}" />`;
+        svg += `<text x="${x}" y="${pad.top + plotH + 15}" text-anchor="middle" fill="#5C5A55" font-size="10" class="tabular-nums">${t > 0 ? '+' : ''}${t.toFixed(1)}</text>`;
+      });
+
+      rows.forEach((r, idx) => {
+        const cy = pad.top + idx * rowH + rowH / 2;
+        const barH = 16;
+        const resW = (Math.abs(r.res) / maxAbs) * (plotW / 2);
+        const augW = (r.aug / maxAbs) * (plotW / 2);
+
+        const isDimmed = state.selectedDim !== 'all' && state.selectedDim !== r.id;
+
+        svg += `
+          <g class="aug-row interactive-hover" opacity="${isDimmed ? 0.3 : 1}" data-idx="${idx}">
+            <text x="${pad.left - 10}" y="${cy + 4}" text-anchor="end" fill="#191918" font-size="12" font-weight="500">${r.label}</text>
+            <!-- Resigned Bar (Left) -->
+            <rect x="${zeroX - resW}" y="${cy - barH / 2}" width="${resW}" height="${barH}" rx="3" fill="#B91C1C" />
+            <text x="${zeroX - resW - 5}" y="${cy + 3.5}" text-anchor="end" fill="#B91C1C" font-size="10.5" font-weight="600" class="tabular-nums">${r.res.toFixed(2)}</text>
+            <!-- Augmented Bar (Right) -->
+            <rect x="${zeroX}" y="${cy - barH / 2}" width="${augW}" height="${barH}" rx="3" fill="#3B82F6" />
+            <text x="${zeroX + augW + 5}" y="${cy + 3.5}" text-anchor="start" fill="#3B82F6" font-size="10.5" font-weight="600" class="tabular-nums">+${r.aug.toFixed(2)}</text>
+          </g>
+        `;
+      });
+
+      svg += `</svg>`;
+      container.innerHTML = svg;
+
+      container.querySelectorAll('.aug-row').forEach((el) => {
+        bindTooltip(el, () => {
+          const r = rows[Number(el.dataset.idx)];
+          return `
+            <div class="font-semibold text-white mb-1">${r.label} (n = 1,968)</div>
+            <div class="text-xs text-[#93C5FD] tabular-nums">Augmentation: <strong>+${r.aug.toFixed(2)} SD</strong> (${r.augRaw} pts from 0→10, p &lt; .001)</div>
+            <div class="text-xs text-[#FCA5A5] tabular-nums mt-0.5">Resignation: <strong>${r.res.toFixed(2)} SD</strong> (${r.resRaw} pts from 0→10, p &lt; .001)</div>
+          `;
+        });
+      });
+    }
+
+    // --- FIGURE 5: Multi-Metric Age Curves (5 Small Multiples + Summary Card) ---
+    function renderFig5() {
+      const container = document.getElementById('fig5-age-grid');
+      const brackets = STUDY_DATA.ageBrackets;
+
+      const cardsHtml = STUDY_DATA.ageCurves
+        .map((curve) => {
+          const isDimmed = state.selectedDim !== 'all' && state.selectedDim !== curve.id;
+          const W = 340, H = 195;
+          const pad = { top: 20, right: 22, bottom: 38, left: 30 };
+          const plotW = W - pad.left - pad.right;
+          const plotH = H - pad.top - pad.bottom;
+
+          const yToPx = (val) => pad.top + plotH - ((val - 1) / 4) * plotH;
+          const xToPx = (i) => pad.left + (i / (brackets.length - 1)) * plotW;
+
+          // Build CI band polygon
+          const upperPts = curve.scores.map((s, i) => `${xToPx(i)},${yToPx(Math.min(5, s + curve.ci[i]))}`);
+          const lowerPts = curve.scores
+            .map((s, i) => `${xToPx(i)},${yToPx(Math.max(1, s - curve.ci[i]))}`)
+            .reverse();
+          const bandPoints = [...upperPts, ...lowerPts].join(' ');
+          const linePoints = curve.scores.map((s, i) => `${xToPx(i)},${yToPx(s)}`).join(' ');
+
+          let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block">`;
+
+          // Y gridlines (1 to 5)
+          [1, 2, 3, 4, 5].forEach((tick) => {
+            const y = yToPx(tick);
+            svg += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="#E2DFD7" stroke-width="1" />`;
+            svg += `<text x="${pad.left - 7}" y="${y + 3.5}" text-anchor="end" fill="#5C5A55" font-size="10" class="tabular-nums">${tick}</text>`;
+          });
+
+          // Shaded 95% CI band
+          svg += `<polygon points="${bandPoints}" fill="#D96B43" fill-opacity="0.18" />`;
+          // Line
+          svg += `<polyline points="${linePoints}" fill="none" stroke="#D96B43" stroke-width="2.2" />`;
+
+          // Points & X-axis labels
+          curve.scores.forEach((val, i) => {
+            const cx = xToPx(i);
+            const cy = yToPx(val);
+            const bName = brackets[i];
+            const isSelectedAge = state.selectedAge === bName;
+
+            svg += `
+              <g class="fig5-pt interactive-hover" data-metric="${curve.label}" data-bracket="${bName}" data-val="${val}" data-ci="${curve.ci[i]}">
+                ${isSelectedAge ? `<circle cx="${cx}" cy="${cy}" r="8" fill="#191918" fill-opacity="0.15" />` : ''}
+                <circle cx="${cx}" cy="${cy}" r="${isSelectedAge ? 5.5 : 3.8}" fill="${isSelectedAge ? '#191918' : '#D96B43'}" stroke="#FAF9F5" stroke-width="1.5" />
+                ${
+                  i === 0
+                    ? `<text x="${cx}" y="${cy + 15}" text-anchor="middle" fill="#191918" font-size="10.5" font-weight="700" class="tabular-nums">${val.toFixed(2)}</text>`
+                    : i === brackets.length - 1
+                    ? `<text x="${cx}" y="${cy - 9}" text-anchor="middle" fill="#191918" font-size="10.5" font-weight="700" class="tabular-nums">${val.toFixed(2)}</text>`
+                    : isSelectedAge
+                    ? `<text x="${cx}" y="${cy - 10}" text-anchor="middle" fill="#191918" font-size="10.5" font-weight="700" class="tabular-nums">${val.toFixed(2)}</text>`
+                    : ''
+                }
+              </g>
+            `;
+
+            svg += `<text x="${cx}" y="${pad.top + plotH + 14}" text-anchor="middle" fill="${isSelectedAge ? '#D96B43' : '#191918'}" font-size="9.5" font-weight="${isSelectedAge ? '700' : '500'}">${bName}</text>`;
+            svg += `<text x="${cx}" y="${pad.top + plotH + 26}" text-anchor="middle" fill="#5C5A55" font-size="8.5" class="tabular-nums">${STUDY_DATA.ageCounts[bName]}</text>`;
+          });
+
+          svg += `<line x1="${pad.left}" y1="${pad.top}" x2="${pad.left}" y2="${pad.top + plotH}" stroke="#191918" stroke-width="1" />`;
+          svg += `<line x1="${pad.left}" y1="${pad.top + plotH}" x2="${W - pad.right}" y2="${pad.top + plotH}" stroke="#191918" stroke-width="1" />`;
+          svg += `</svg>`;
+
+          return `
+            <div class="bg-parchment/60 border border-borderWarm rounded-xl p-4 transition ${isDimmed ? 'opacity-35' : 'opacity-100'}">
+              <div class="flex items-center justify-between mb-1">
+                <h4 class="font-semibold text-sm text-ink">${curve.label}</h4>
+                <span class="text-[11px] font-medium text-terracotta tabular-nums">${curve.scores[0].toFixed(2)} → ${curve.scores[5].toFixed(2)}</span>
+              </div>
+              ${svg}
+              <p class="text-[11.5px] text-slateMuted mt-1.5 leading-snug">${curve.summary}</p>
+            </div>
+          `;
+        })
+        .join('');
+
+      const takeawayCard = `
+        <div class="bg-card border border-borderWarm rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-navyDeep">Interpreting the Age Pattern</span>
+            <h4 class="font-serif text-lg font-medium text-ink mt-1 mb-2">Why Do Older Users Report Higher Intentionality?</h4>
+            <p class="text-xs text-slateMuted leading-relaxed mb-3">
+              The correlation between age and intentionality (<strong class="text-ink tabular-nums">r = 0.26</strong>) persists even when holding all four wellbeing scores fixed (<strong class="text-ink tabular-nums">r = 0.20</strong>).
+            </p>
+            <p class="text-xs text-slateMuted leading-relaxed">
+              Older participants often possess more established workflows, allowing them to integrate AI deliberately for specific tasks rather than reaching for it out of habit—mirroring broader research on smartphone habits across age groups.
+            </p>
+          </div>
+          <div class="pt-3 mt-3 border-t border-borderWarm text-[11px] text-slateMuted">
+            Bottom row numbers on each x-axis show respondent count <span class="tabular-nums">(n)</span> per age bracket.
+          </div>
+        </div>
+      `;
+
+      container.innerHTML = cardsHtml + takeawayCard;
+
+      container.querySelectorAll('.fig5-pt').forEach((el) => {
+        bindTooltip(el, () => {
+          const m = el.dataset.metric;
+          const b = el.dataset.bracket;
+          const val = Number(el.dataset.val);
+          const ci = Number(el.dataset.ci);
+          return `
+            <div class="font-semibold text-white mb-1">${m} • Age ${b}</div>
+            <div class="text-xs tabular-nums">Mean Score: <strong class="text-[#FCA5A5]">${val.toFixed(2)} / 5.0</strong></div>
+            <div class="text-xs tabular-nums text-gray-300">95% CI: ${(val - ci).toFixed(2)} – ${(val + ci).toFixed(2)} (n = ${STUDY_DATA.ageCounts[b]})</div>
+          `;
+        });
+      });
+    }
+
+    // --- FIGURE 3: Longitudinal Capabilities Change (March vs September) ---
+    function renderFig3() {
+      const container = document.getElementById('fig3-chart-container');
+      const W = 680, H = 285;
+      const pad = { top: 44, right: 20, bottom: 44, left: 46 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+      const minY = 3.55, maxY = 4.55;
+
+      const yToPx = (v) => pad.top + plotH - ((v - minY) / (maxY - minY)) * plotH;
+      const groups = STUDY_DATA.capabilitiesChange;
+      const colW = plotW / groups.length;
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block">`;
+
+      // Y gridlines
+      [3.6, 3.8, 4.0, 4.2, 4.4].forEach((tick) => {
+        const y = yToPx(tick);
+        svg += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="#E2DFD7" stroke-width="1" />`;
+        svg += `<text x="${pad.left - 8}" y="${y + 4}" text-anchor="end" fill="#5C5A55" font-size="11" class="tabular-nums">${tick.toFixed(1)}</text>`;
+      });
+
+      // Divider line after Overall
+      const divX = pad.left + colW;
+      svg += `<line x1="${divX}" y1="${pad.top - 10}" x2="${divX}" y2="${pad.top + plotH}" stroke="#D6D3C9" stroke-width="1.2" stroke-dasharray="3,3" />`;
+
+      groups.forEach((g, idx) => {
+        const cx = pad.left + idx * colW + colW / 2;
+        const mX = cx - 13;
+        const sX = cx + 13;
+
+        const mY = yToPx(g.march);
+        const mTop = yToPx(g.march + g.mCi);
+        const mBot = yToPx(g.march - g.mCi);
+
+        const sY = yToPx(g.sept);
+        const sTop = yToPx(g.sept + g.sCi);
+        const sBot = yToPx(g.sept - g.sCi);
+
+        const isHighlighted =
+          state.selectedAge === g.key ||
+          (g.key === '55+' && (state.selectedAge === '55-64' || state.selectedAge === '65+'));
+
+        svg += `
+          <g class="fig3-col interactive-hover" data-idx="${idx}">
+            ${isHighlighted ? `<rect x="${cx - colW * 0.42}" y="${pad.top - 36}" width="${colW * 0.84}" height="${plotH + 36}" rx="8" fill="#D96B43" fill-opacity="0.08" />` : ''}
+
+            <!-- Effect size header -->
+            <text x="${cx}" y="${pad.top - 22}" text-anchor="middle" fill="${g.sig ? '#191918' : '#5C5A55'}" font-size="10.5" font-weight="${g.sig ? '700' : '500'}" class="tabular-nums">d = ${g.d}</text>
+            <text x="${cx}" y="${pad.top - 9}" text-anchor="middle" fill="${g.sig ? '#B91C1C' : '#5C5A55'}" font-size="10" font-weight="${g.sig ? '600' : '400'}" class="tabular-nums">p ${g.p.startsWith('<') ? g.p : '= ' + g.p}</text>
+
+            <!-- March CI & Dot -->
+            <line x1="${mX}" y1="${mTop}" x2="${mX}" y2="${mBot}" stroke="#60A5FA" stroke-width="3" stroke-linecap="round" />
+            <circle cx="${mX}" cy="${mY}" r="5" fill="#60A5FA" stroke="#FAF9F5" stroke-width="1.5" />
+
+            <!-- Sept CI & Dot -->
+            <line x1="${sX}" y1="${sTop}" x2="${sX}" y2="${sBot}" stroke="#1E3A8A" stroke-width="3" stroke-linecap="round" />
+            <circle cx="${sX}" cy="${sY}" r="5" fill="#1E3A8A" stroke="#FAF9F5" stroke-width="1.5" />
+
+            <!-- X Labels -->
+            <text x="${cx}" y="${pad.top + plotH + 17}" text-anchor="middle" fill="${isHighlighted ? '#D96B43' : '#191918'}" font-size="11.5" font-weight="600">${g.bracket}</text>
+            <text x="${cx}" y="${pad.top + plotH + 31}" text-anchor="middle" fill="#5C5A55" font-size="10" class="tabular-nums">n = ${g.n}</text>
+          </g>
+        `;
+      });
+
+      svg += `<line x1="${pad.left}" y1="${pad.top}" x2="${pad.left}" y2="${pad.top + plotH}" stroke="#191918" stroke-width="1" />`;
+      svg += `<line x1="${pad.left}" y1="${pad.top + plotH}" x2="${W - pad.right}" y2="${pad.top + plotH}" stroke="#191918" stroke-width="1" />`;
+      svg += `</svg>`;
+
+      container.innerHTML = svg;
+
+      container.querySelectorAll('.fig3-col').forEach((el) => {
+        bindTooltip(el, () => {
+          const g = groups[Number(el.dataset.idx)];
+          const diff = (g.sept - g.march).toFixed(2);
+          return `
+            <div class="font-semibold text-white mb-1">${g.bracket} Cohort (n = ${g.n})</div>
+            <div class="text-xs tabular-nums text-[#93C5FD]">March 2026: <strong>${g.march.toFixed(2)}</strong> (±${g.mCi.toFixed(2)})</div>
+            <div class="text-xs tabular-nums text-white">Sept 2026: <strong>${g.sept.toFixed(2)}</strong> (±${g.sCi.toFixed(2)})</div>
+            <div class="text-xs tabular-nums mt-1 ${g.sig ? 'text-[#FCA5A5] font-semibold' : 'text-gray-300'}">
+              Change: ${diff > 0 ? '+' : ''}${diff} pts • d = ${g.d} (p ${g.p.startsWith('<') ? g.p : '= ' + g.p})
+            </div>
+          `;
+        });
+      });
+    }
+
+    // --- CHAPTER 4: Skill Type KPI Strip + Figure A7.2 Categories + Figure A4.2b Relationships ---
+    function renderChapter4() {
+      // 1. Skill Change Type Cards (Table A7.1)
+      const cardsContainer = document.getElementById('skill-type-cards');
+      cardsContainer.innerHTML = STUDY_DATA.skillChangeTypes
+        .map(
+          (item) => `
+          <div class="editorial-card p-3.5 flex flex-col justify-between">
+            <div class="text-[11px] font-semibold text-slateMuted leading-tight">${item.label}</div>
+            <div class="my-1.5 flex items-baseline gap-1.5 tabular-nums">
+              <span class="font-serif text-2xl font-semibold" style="color:${item.color}">${item.pct}%</span>
+              <span class="text-[11px] text-slateMuted">(${item.count})</span>
+            </div>
+            <div class="text-[11px] text-slateMuted leading-snug">${item.desc}</div>
+          </div>
+        `
+        )
+        .join('');
+
+      // 2. Figure A7.2: 10 Skill Categories Horizontal Stacked Bars
+      const catContainer = document.getElementById('figA72-chart-container');
+      const sorted = [...STUDY_DATA.skillCategories].sort((a, b) => {
+        if (state.skillSort === 'gain') return b.newPct + b.impPct - (a.newPct + a.impPct);
+        if (state.skillSort === 'worse') return b.worPct - a.worPct;
+        if (state.skillSort === 'offloaded') return b.offPct - a.offPct;
+        return b.mentions - a.mentions;
+      });
+
+      catContainer.innerHTML = sorted
+        .map((cat, idx) => {
+          return `
+            <div class="skill-cat-row interactive-hover group" data-idx="${idx}">
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="font-medium text-ink">${cat.name} <span class="text-slateMuted font-normal">(${cat.share})</span></span>
+                <span class="text-slateMuted tabular-nums font-medium">${cat.mentions} mentions</span>
+              </div>
+              <div class="w-full h-5 rounded-md overflow-hidden flex bg-parchment border border-borderWarm/60">
+                <div style="width:${cat.newPct}%" class="bg-navyDeep h-full" title="New: ${cat.newPct}%"></div>
+                <div style="width:${cat.impPct}%" class="bg-steel h-full" title="Improved: ${cat.impPct}%"></div>
+                <div style="width:${cat.uncPct}%" class="bg-[#D6D3C9] h-full" title="Unchanged: ${cat.uncPct}%"></div>
+                <div style="width:${cat.worPct}%" class="bg-crimson h-full" title="Worsened: ${cat.worPct}%"></div>
+                <div style="width:${cat.offPct}%" class="bg-ochre h-full" title="Offloaded: ${cat.offPct}%"></div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      catContainer.querySelectorAll('.skill-cat-row').forEach((el) => {
+        bindTooltip(el, () => {
+          const cat = sorted[Number(el.dataset.idx)];
+          return `
+            <div class="font-semibold text-white mb-1">${cat.name} (${cat.mentions} mentions)</div>
+            <div class="grid grid-cols-2 gap-x-3 gap-y-0.5 text-xs tabular-nums">
+              <span class="text-[#93C5FD]">New skill: <strong>${cat.newPct}%</strong></span>
+              <span class="text-[#60A5FA]">Improved: <strong>${cat.impPct}%</strong></span>
+              <span class="text-gray-300">Unchanged: <strong>${cat.uncPct}%</strong></span>
+              <span class="text-[#FCA5A5]">Got worse: <strong>${cat.worPct}%</strong></span>
+              <span class="text-[#FCD34D]">Offloaded: <strong>${cat.offPct}%</strong></span>
+            </div>
+            <div class="text-[11px] text-gray-300 mt-1.5 border-t border-gray-700 pt-1">Top skills: ${cat.topSub}</div>
+          `;
+        });
+      });
+
+      // 3. Figure A4.2b: Relationship Impact Horizontal Bars
+      const relContainer = document.getElementById('figA42b-chart-container');
+      const maxPct = 52;
+      relContainer.innerHTML = STUDY_DATA.relationshipThemes
+        .map((theme, idx) => {
+          const barColor =
+            theme.type === 'neutral'
+              ? '#D6D3C9'
+              : theme.type === 'positive'
+              ? '#D96B43'
+              : theme.type === 'mixed'
+              ? '#D97706'
+              : '#B91C1C';
+          const wPct = (theme.pct / maxPct) * 100;
+
+          return `
+            <div class="rel-theme-row interactive-hover mb-3 last:mb-0" data-idx="${idx}">
+              <div class="flex items-start justify-between gap-2 text-xs mb-1">
+                <span class="text-ink leading-snug">${theme.label}</span>
+                <span class="font-semibold text-ink tabular-nums shrink-0">${theme.pct}%</span>
+              </div>
+              <div class="w-full h-3.5 bg-parchment rounded-md overflow-hidden">
+                <div style="width:${wPct}%; background:${barColor}" class="h-full rounded-md"></div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      relContainer.querySelectorAll('.rel-theme-row').forEach((el) => {
+        bindTooltip(el, () => {
+          const t = STUDY_DATA.relationshipThemes[Number(el.dataset.idx)];
+          return `
+            <div class="font-semibold text-white mb-1">Relationship Interview Theme (n = 578)</div>
+            <div class="text-xs text-gray-200">${t.label}</div>
+            <div class="text-sm font-bold text-[#FCA5A5] mt-1 tabular-nums">${t.pct}% of interviewees</div>
+          `;
+        });
+      });
+    }
+
+    // --- CHAPTER 5: Regression Matrix (Usage Amount vs Usage Patterns) ---
+    function renderChapter5() {
+      const cols = [
+        { key: 'lifeSatisfaction', label: 'Life Sat.' },
+        { key: 'capabilities', label: 'Capabilities' },
+        { key: 'selfKnowledge', label: 'Self-Know.' },
+        { key: 'relationships', label: 'Relations.' },
+        { key: 'intentionality', label: 'Intentional.' },
+      ];
+
+      function buildTable(rows, containerId) {
+        const container = document.getElementById(containerId);
+        let html = `
+          <table class="w-full text-left border-collapse min-w-[640px]">
+            <thead>
+              <tr class="border-b border-borderWarm text-[11px] font-semibold uppercase tracking-wider text-slateMuted">
+                <th class="py-2.5 pr-4">Telemetry / Behavior Predictor</th>
+                <th class="py-2.5 px-2 text-right">n</th>
+                ${cols
+                  .map(
+                    (c) =>
+                      `<th class="py-2.5 px-2 text-center ${
+                        state.selectedDim !== 'all' && state.selectedDim !== c.key ? 'opacity-35' : ''
+                      }">${c.label}</th>`
+                  )
+                  .join('')}
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-borderWarm/70 text-xs tabular-nums">
+        `;
+
+        rows.forEach((row) => {
+          html += `<tr class="hover:bg-parchment/60 transition">`;
+          html += `<td class="py-3 pr-4 font-medium text-ink">${row.metric}</td>`;
+          html += `<td class="py-3 px-2 text-right text-slateMuted">${row.n}</td>`;
+
+          cols.forEach((c) => {
+            const val = row[c.key];
+            const isDimmed = state.selectedDim !== 'all' && state.selectedDim !== c.key;
+            const isSig =
+              (c.key === 'capabilities' && row.sigCaps) ||
+              (c.key === 'lifeSatisfaction' && row.sigLife) ||
+              (c.key === 'intentionality' && row.sigInt);
+
+            // Visual dot scaling
+            const absVal = Math.min(0.25, Math.abs(val));
+            const dotSize = Math.max(6, Math.round((absVal / 0.25) * 20));
+            const dotColor = val > 0.02 ? '#3B82F6' : val < -0.02 ? '#B91C1C' : '#A8A59E';
+
+            html += `
+              <td class="py-2.5 px-2 text-center ${isDimmed ? 'opacity-30' : ''}">
+                <div class="inline-flex items-center justify-center gap-1.5 px-2 py-1 rounded-lg ${
+                  isSig ? 'bg-parchment border border-borderWarm font-bold text-ink' : 'text-slateMuted'
+                }">
+                  <span class="inline-block rounded-full shrink-0" style="width:${dotSize}px; height:${dotSize}px; background:${dotColor}; opacity:${
+              Math.abs(val) <= 0.02 ? 0.45 : 0.9
+            }"></span>
+                  <span>${val > 0 ? '+' : ''}${val.toFixed(2)}${isSig ? '*' : ''}</span>
+                </div>
+              </td>
+            `;
+          });
+
+          html += `</tr>`;
+        });
+
+        html += `</tbody></table>`;
+        container.innerHTML = html;
+      }
+
+      buildTable(STUDY_DATA.usageAmountRows, 'matrix-amount-container');
+      buildTable(STUDY_DATA.usagePatternRows, 'matrix-patterns-container');
+    }
+
+    function renderAllCharts() {
+      renderFig2();
+      renderTable1Explorer();
+      renderFig4();
+      renderAugResignChart();
+      renderFig5();
+      renderFig3();
+      renderChapter4();
+      renderChapter5();
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. EVENT LISTENERS & INITIALIZATION
+    // -------------------------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', () => {
+      // Age Bracket Filter
+      document.querySelectorAll('.age-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedAge = btn.dataset.age;
+          updateFiltersUI();
+        });
+      });
+
+      // Dimension Filter
+      document.querySelectorAll('.dim-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedDim = btn.dataset.dim;
+          if (state.selectedDim !== 'all') {
+            state.expandedTableRow = state.selectedDim;
+          }
+          updateFiltersUI();
+        });
+      });
+
+      // Reset Filters
+      document.getElementById('reset-filters-btn').addEventListener('click', () => {
+        state.selectedAge = 'all';
+        state.selectedDim = 'all';
+        updateFiltersUI();
+      });
+
+      // Figure 2 Series Checkboxes
+      document.querySelectorAll('#fig2-series-toggles input[type="checkbox"]').forEach((cb) => {
+        cb.addEventListener('change', () => {
+          state.fig2Series[cb.dataset.series] = cb.checked;
+          renderFig2();
+        });
+      });
+
+      // Figure 4 Raw vs Partial Correlation Toggle
+      const btnRaw = document.getElementById('btn-corr-raw');
+      const btnPartial = document.getElementById('btn-corr-partial');
+      btnRaw.addEventListener('click', () => {
+        state.corrMode = 'raw';
+        btnRaw.className = 'px-2.5 py-1 rounded-md font-medium bg-card text-ink shadow-sm transition';
+        btnPartial.className = 'px-2.5 py-1 rounded-md font-medium text-slateMuted hover:text-ink transition';
+        renderFig4();
+      });
+      btnPartial.addEventListener('click', () => {
+        state.corrMode = 'partial';
+        btnPartial.className = 'px-2.5 py-1 rounded-md font-medium bg-card text-ink shadow-sm transition';
+        btnRaw.className = 'px-2.5 py-1 rounded-md font-medium text-slateMuted hover:text-ink transition';
+        renderFig4();
+      });
+
+      // Skill Category Sort
+      document.getElementById('skill-sort-select').addEventListener('change', (e) => {
+        state.skillSort = e.target.value;
+        renderChapter4();
+      });
+
+      // Chapter 5 Tab Switcher
+      const btnTabAmount = document.getElementById('btn-tab-amount');
+      const btnTabPatterns = document.getElementById('btn-tab-patterns');
+      const viewAmount = document.getElementById('view-usage-amount');
+      const viewPatterns = document.getElementById('view-usage-patterns');
+
+      btnTabAmount.addEventListener('click', () => {
+        state.ch5Tab = 'amount';
+        btnTabAmount.className = 'px-3 py-1.5 rounded-lg font-medium bg-card text-ink shadow-sm transition';
+        btnTabPatterns.className = 'px-3 py-1.5 rounded-lg font-medium text-slateMuted hover:text-ink transition';
+        viewAmount.classList.remove('hidden');
+        viewPatterns.classList.add('hidden');
+      });
+
+      btnTabPatterns.addEventListener('click', () => {
+        state.ch5Tab = 'patterns';
+        btnTabPatterns.className = 'px-3 py-1.5 rounded-lg font-medium bg-card text-ink shadow-sm transition';
+        btnTabAmount.className = 'px-3 py-1.5 rounded-lg font-medium text-slateMuted hover:text-ink transition';
+        viewPatterns.classList.remove('hidden');
+        viewAmount.classList.add('hidden');
+      });
+
+      // Methodology Drawer Toggle
+      const methBtn = document.getElementById('toggle-methodology-btn');
+      const methDrawer = document.getElementById('methodology-drawer');
+      const methLabel = document.getElementById('methodology-btn-label');
+      const methChevron = document.getElementById('methodology-chevron');
+
+      methBtn.addEventListener('click', () => {
+        const isHidden = methDrawer.classList.contains('hidden');
+        methDrawer.classList.toggle('hidden', !isHidden);
+        methLabel.textContent = isHidden ? 'Collapse Methodology & Limitations' : 'Expand Methodology & Limitations';
+        methChevron.classList.toggle('rotate-180', isHidden);
+      });
+
+      // Initial render
+      renderAllCharts();
+    });
+  </script>
+</body>
+</html>
